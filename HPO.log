@@ -1,0 +1,392 @@
+Model name:  k0  
+
+Results summary
+Results in tuning_results/k0
+Showing 10 best trials
+<keras_tuner.engine.objective.Objective object at 0x7f5ef91c9db0>
+Trial summary
+Hyperparameters:
+num_layers: 31
+units: 124
+activation: exponential
+dropout rate: 0.35561679279326097
+dropout: True
+lr: 3.0582256205663055e-06
+Score: nan
+Trial summary
+Hyperparameters:
+num_layers: 64
+units: 16
+activation: exponential
+dropout rate: 0.5
+dropout: True
+lr: 0.01
+Score: nan
+Trial summary
+Hyperparameters:
+num_layers: 38
+units: 60
+activation: elu
+dropout rate: 0.49381373662285366
+dropout: True
+lr: 0.00015020108505377252
+Score: 0.02830685426791509
+Trial summary
+Hyperparameters:
+num_layers: 10
+units: 192
+activation: relu
+dropout rate: 0.302645499252158
+dropout: False
+lr: 0.0016625539704824745
+Score: 0.03242153053482374
+Trial summary
+Hyperparameters:
+num_layers: 18
+units: 120
+activation: linear
+dropout rate: 0.2514250495512034
+dropout: True
+lr: 8.676586611115755e-06
+Score: 0.03263359268506368
+Trial summary
+Hyperparameters:
+num_layers: 39
+units: 76
+activation: relu
+dropout rate: 0.44880637648450583
+dropout: True
+lr: 0.0006316279520237256
+Score: 0.03327876329421997
+Trial summary
+Hyperparameters:
+num_layers: 10
+units: 116
+activation: linear
+dropout rate: 0.4816157777636857
+dropout: True
+lr: 2.3615447575939903e-05
+Score: 0.03404888634880384
+Trial summary
+Hyperparameters:
+num_layers: 12
+units: 244
+activation: relu
+dropout rate: 0.1222348485926505
+dropout: True
+lr: 7.47541099537447e-06
+Score: 0.03482090433438619
+Trial summary
+Hyperparameters:
+num_layers: 38
+units: 164
+activation: relu
+dropout rate: 0.10086959592939332
+dropout: True
+lr: 1.5728486388199237e-05
+Score: 0.035439640283584595
+Trial summary
+Hyperparameters:
+num_layers: 56
+units: 148
+activation: relu
+dropout rate: 0.33250746752377613
+dropout: True
+lr: 0.0044837370906955325
+Score: 0.03613196934262911
+ 
+
+Model name:  k1  
+
+Results summary
+Results in tuning_results/k1
+Showing 10 best trials
+<keras_tuner.engine.objective.Objective object at 0x7f5e9bd6a1a0>
+Trial summary
+Hyperparameters:
+num_layers: 51
+units: 112
+activation: softmax
+dropout rate: 0.3837132496549531
+dropout: True
+lr: 0.0037035978775424774
+Score: 0.0142369552825888
+Trial summary
+Hyperparameters:
+num_layers: 28
+units: 16
+activation: relu
+dropout rate: 0.5
+dropout: True
+lr: 0.01
+Score: 0.014630441864331564
+Trial summary
+Hyperparameters:
+num_layers: 14
+units: 160
+activation: relu
+dropout rate: 0.12380525445406737
+dropout: True
+lr: 0.0006296742184771039
+Score: 0.015730326374371845
+Trial summary
+Hyperparameters:
+num_layers: 29
+units: 152
+activation: elu
+dropout rate: 0.30811647810488907
+dropout: True
+lr: 0.00022774853334199744
+Score: 0.015973193260530632
+Trial summary
+Hyperparameters:
+num_layers: 1
+units: 156
+activation: softmax
+dropout rate: 0.3512196328501923
+dropout: True
+lr: 0.01
+Score: 0.016646096482872963
+Trial summary
+Hyperparameters:
+num_layers: 33
+units: 132
+activation: relu
+dropout rate: 0.4187610795439046
+dropout: False
+lr: 0.0033006139923303034
+Score: 0.016875918333729107
+Trial summary
+Hyperparameters:
+num_layers: 34
+units: 152
+activation: relu
+dropout rate: 0.11407816104072346
+dropout: True
+lr: 0.01
+Score: 0.01713287519911925
+Trial summary
+Hyperparameters:
+num_layers: 25
+units: 236
+activation: relu
+dropout rate: 0.33178096128786716
+dropout: True
+lr: 0.0036259946468715997
+Score: 0.017370593423644703
+Trial summary
+Hyperparameters:
+num_layers: 23
+units: 40
+activation: linear
+dropout rate: 0.13796048285806656
+dropout: True
+lr: 0.00011240633443904984
+Score: 0.017458253850539524
+Trial summary
+Hyperparameters:
+num_layers: 1
+units: 16
+activation: linear
+dropout rate: 0.5
+dropout: False
+lr: 0.01
+Score: 0.028105125141640503
+ 
+
+Model name:  k2  
+
+Results summary
+Results in tuning_results/k2
+Showing 10 best trials
+<keras_tuner.engine.objective.Objective object at 0x7f5ec4d160b0>
+Trial summary
+Hyperparameters:
+num_layers: 51
+units: 192
+activation: exponential
+dropout rate: 0.2553110967933597
+dropout: True
+lr: 1.1485653423483498e-05
+Score: nan
+Trial summary
+Hyperparameters:
+num_layers: 11
+units: 200
+activation: linear
+dropout rate: 0.30090919801650995
+dropout: True
+lr: 0.00015681739813821544
+Score: 0.005516393420596917
+Trial summary
+Hyperparameters:
+num_layers: 37
+units: 100
+activation: elu
+dropout rate: 0.44661292034195477
+dropout: True
+lr: 8.220621587232703e-05
+Score: 0.005564522308607896
+Trial summary
+Hyperparameters:
+num_layers: 64
+units: 200
+activation: linear
+dropout rate: 0.14466438445934862
+dropout: False
+lr: 1.4379724132542585e-05
+Score: 0.007911079097539186
+Trial summary
+Hyperparameters:
+num_layers: 39
+units: 56
+activation: relu
+dropout rate: 0.4221938648835556
+dropout: True
+lr: 5.416901125906338e-05
+Score: 0.016470124013721943
+Trial summary
+Hyperparameters:
+num_layers: 10
+units: 108
+activation: relu
+dropout rate: 0.13095355724188895
+dropout: True
+lr: 0.006309290981255286
+Score: 0.02069759943212072
+Trial summary
+Hyperparameters:
+num_layers: 9
+units: 16
+activation: elu
+dropout rate: 0.12605467290279448
+dropout: True
+lr: 0.0002710586402025207
+Score: 0.020951910875737667
+Trial summary
+Hyperparameters:
+num_layers: 17
+units: 172
+activation: softmax
+dropout rate: 0.19638952657978292
+dropout: False
+lr: 0.00025718593925233666
+Score: 0.04663413514693578
+Trial summary
+Hyperparameters:
+num_layers: 59
+units: 44
+activation: elu
+dropout rate: 0.11631721463434382
+dropout: False
+lr: 0.0019324726853635432
+Score: 0.06939486305539806
+Trial summary
+Hyperparameters:
+num_layers: 54
+units: 220
+activation: relu
+dropout rate: 0.22521552715594725
+dropout: True
+lr: 2.6907578869728073e-05
+Score: 0.06998177617788315
+ 
+
+Model name:  k3  
+
+Results summary
+Results in tuning_results/k3
+Showing 10 best trials
+<keras_tuner.engine.objective.Objective object at 0x7f5e9bcaf6d0>
+Trial summary
+Hyperparameters:
+num_layers: 1
+units: 208
+activation: relu
+dropout rate: 0.5
+dropout: True
+lr: 0.01
+Score: 0.06810784588257472
+Trial summary
+Hyperparameters:
+num_layers: 4
+units: 16
+activation: relu
+dropout rate: 0.5
+dropout: False
+lr: 0.01
+Score: 0.07026800513267517
+Trial summary
+Hyperparameters:
+num_layers: 2
+units: 16
+activation: relu
+dropout rate: 0.34729758553473233
+dropout: True
+lr: 0.01
+Score: 0.07693632195393245
+Trial summary
+Hyperparameters:
+num_layers: 1
+units: 16
+activation: relu
+dropout rate: 0.5
+dropout: True
+lr: 0.01
+Score: 0.07835152745246887
+Trial summary
+Hyperparameters:
+num_layers: 1
+units: 56
+activation: relu
+dropout rate: 0.5
+dropout: True
+lr: 0.01
+Score: 0.08033537367979686
+Trial summary
+Hyperparameters:
+num_layers: 1
+units: 16
+activation: linear
+dropout rate: 0.5
+dropout: True
+lr: 0.01
+Score: 0.08238305151462555
+Trial summary
+Hyperparameters:
+num_layers: 1
+units: 188
+activation: relu
+dropout rate: 0.45820745751975345
+dropout: True
+lr: 0.01
+Score: 0.08253108710050583
+Trial summary
+Hyperparameters:
+num_layers: 1
+units: 80
+activation: relu
+dropout rate: 0.47255981851710205
+dropout: True
+lr: 0.01
+Score: 0.08340087284644444
+Trial summary
+Hyperparameters:
+num_layers: 1
+units: 16
+activation: relu
+dropout rate: 0.4069100713605732
+dropout: True
+lr: 0.01
+Score: 0.08443813025951385
+Trial summary
+Hyperparameters:
+num_layers: 1
+units: 16
+activation: relu
+dropout rate: 0.35511174763006315
+dropout: True
+lr: 0.01
+Score: 0.08732840915520985
+ 
+
