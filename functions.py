@@ -8,77 +8,83 @@ import matplotlib.pyplot as plt
 import tensorflow as tf
 from ann_input import *
 from sklearn.metrics import *
+import time
+from tqdm import tqdm
 
 model=ks.models.Sequential()
 dense=ks.layers.Dense
 
+def tr(data):
+    data[:,5:]=data[:,5:]/100
+    return data
+
+#returns [0:4] binary sign info and [5:] dpk/10 with sign
+def inv_tr(y):
+    c=int(len(y[0])/2)
+    data=np.empty(np.shape(y))
+    # print("Inv transforming...")
+    for i in range(len(y)):
+        for j in range(c):
+            if np.abs(y[i,j])<0.5:
+                data[i,j+c]=-100*np.abs(y[i,j+c])
+                data[i,j]=0
+            else:
+                data[i,j+c]=100*np.abs(y[i,j+c])
+                data[i,j]=1
+    return data
+
+#just returns dpk/10 with sign incorporated
+def inv_tr2(y):
+    c=int(len(y[0])/2)
+    data=np.empty((len(y),c))
+    # print("Inv transforming...")
+    for i in range(len(y)):
+        for j in range(c):
+            if np.abs(y[i,j])<0.5:
+                data[i,j]=-100*np.abs(y[i,j+c])
+            else:
+                data[i,j]=100*np.abs(y[i,j+c])
+    return data
+
 def build_model(params_train,pk_train,params_test,pk_test,epochs,
-        batch,validation,thres_acc,layers,neurons,dropout,dropout_rate,lr,activ,flag):
+        batch,validation,thres_acc,layers,neurons,dropout,dropout_rate,lr,activ,loss,type):
+    st_f=time.time()
     opt=ks.optimizers.Adam(learning_rate=lr)
-    es=EarlyStopping(monitor='loss',baseline=None,patience=20,verbose=0,min_delta=0.0001,mode='min',)
-    mc=ModelCheckpoint(flag+'_bestmodel',monitor='loss',save_best_only=True,verbose=1)
+    if type=='sign':
+        es=EarlyStopping(monitor='accuracy',baseline=None,patience=20,verbose=0,min_delta=0.0001,mode='max',)
+        mc=ModelCheckpoint('sign_bestmodel',monitor='accuracy',save_best_only=True,verbose=0)
+    else:  
+        es=EarlyStopping(monitor='loss',baseline=None,patience=20,verbose=0,min_delta=0.0001,mode='min',)
+        mc=ModelCheckpoint('cross_bestmodel',monitor='loss',save_best_only=True,verbose=0)
     model.add(dense(3,input_dim=3,activation='linear'))
     #model.add(dense(28,activation='elu'))
     for i in range(layers):
         model.add(dense(neurons,activation=activ))
     if dropout==True:
         model.add(ks.layers.Dropout(rate=dropout_rate))
-    model.add(dense(2,activation='linear'))
-    model.compile(loss='mse',optimizer=opt,metrics=target_mod)
-    history=model.fit(params_train,pk_train,validation_split=validation,epochs=epochs,verbose=0,callbacks=[es,mc],batch_size=batch, shuffle=False)
-    np.save(flag+"_history",history.history)
-    ks.models.save_model(model,'model_'+flag+'.h5')
+    model.add(dense(len(pk_test[0]),activation='linear'))
+    
+    if type=='sign':
+        model.compile(loss=loss,optimizer=opt,metrics='accuracy')
+        history=model.fit(params_train,pk_train,validation_split=validation,epochs=epochs,verbose=2,callbacks=[es,mc],batch_size=batch, shuffle=False)
+        np.save("sign_history",history.history)
+        ks.models.save_model(model,'sign_model.h5')
+    else:
+        model.compile(loss=loss,optimizer=opt,metrics=target_mod)
+        history=model.fit(params_train,pk_train,validation_split=validation,epochs=epochs,verbose=2,callbacks=[es,mc],batch_size=batch, shuffle=False)
+        np.save("cross_history",history.history)
+        ks.models.save_model(model,'cross_model.h5')
     # lm=ks.models.load_model('k0_model.h5')
     train_acc=model.evaluate(params_train,pk_train,verbose=0)
     test_acc=model.evaluate(params_test,pk_test,verbose=0)
     print("Training Accuracy is: ",train_acc[1]*100,"\n Testing accuracy is: ", test_acc[1]*100)
-    print("Training loss is: ",train_acc[0],"\n Testing loss is: ",test_acc[0])
+    print("Training loss is: ",train_acc[0]*100,"\n Testing loss is: ",test_acc[0]*100)
+    tt_f=time.time()-st_f
+    print("Training time: ",time.strftime("%H-%M-%S",time.gmtime(tt_f)))
     # make class predictions with the model
     predictions = model.predict(params_test)
 
     return predictions
-
-
-def build_test(params_train,pk_train,params_test,pk_test,layers,lr,act_func,flag,epochs=1000,batch=20,validation=0.3,thres_acc=0.99, neurons=100):
-    opt=ks.optimizers.Adam(learning_rate=lr)
-    es=EarlyStopping(monitor='acc',baseline=None,patience=50,verbose=0,min_delta=0.0001,mode='max',)
-    mc=ModelCheckpoint('bestmodel',monitor='acc',save_best_only=True,verbose=0)
-    model.add(dense(1000,input_dim=3,activation=act_func))
-    for i in range(layers):
-        model.add(dense(100,activation=act_func))
-    model.add(dense(6,activation='linear'))
-    model.compile(loss='mse',optimizer=opt,metrics=['acc'])
-    history=model.fit(params_train,pk_train,validation_split=validation,epochs=epochs,verbose=0,callbacks=[es,mc],batch_size=batch)
-    np.save("histories/history_"+str(flag),history.history)
-    ks.models.save_model(model,'models/model_'+str(flag)+'.h5')
-    train_acc=model.evaluate(params_train,pk_train,verbose=0)
-    test_acc=model.evaluate(params_test,pk_test,verbose=0)
-    fn=open('accuracy_log','a')
-    fn.write(str(flag)+'\t'+str(train_acc)+'\t'+str(test_acc)+'\n')
-    fn.close()
-
-def save_to_file(data,label):
-    if label=='predictions':
-        fn_p= open("predictions","w")
-        for el in data:
-            np.savetxt(fn_p,[el], delimiter="\t")
-        fn_p.truncate()
-        fn_p.close()
-        print("\n Predictions saved to file! \n")
-    elif label=='pk_test':
-        fn_pk=open("pk_test",'w')
-        for el in data:
-            np.savetxt(fn_pk,[el], delimiter="\t")
-        fn_pk.truncate()
-        fn_pk.close()
-        print("\n Power-spectrum test set saved to file. \n")
-    elif label=='params_test':
-        fn_params=open("params_test",'w')
-        for el in data:
-            np.savetxt(fn_params,[el], delimiter="\t")
-        fn_params.truncate()
-        fn_params.close()
-        print("\n Parameters test set saved to file. \n")
 
 def history_plot(history):
     plt.style.use('classic')
@@ -121,6 +127,7 @@ def history_plot(history):
     plt.savefig('accuracy_vs_loss.png', bbox_inches='tight', dpi=300)
     print('Successfully saved the figure at current location')
 
+
 def r2(y_true, y_pred):
     """
     R^2 (coefficient of determination) regression score function.
@@ -138,6 +145,7 @@ def rmse(y_true, y_pred):
     Root Mean Square Error
     """
     print("RMSE is: ",np.sqrt(mean_squared_error(y_true, y_pred)))
+    return np.sqrt(mean_squared_error(y_true, y_pred))
 
 def nrmse(y_true, y_pred):
     """

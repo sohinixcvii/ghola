@@ -11,107 +11,69 @@ from keras.callbacks import ModelCheckpoint
 import matplotlib as mpl
 import matplotlib.pyplot as plt
 import tensorflow as tf
-import functions as fn
+from functions import *
 from ann_input import *
+import pandas as pd
+from datetime import datetime
+import time 
 
+st=time.time()
+print(datetime.now())
 
 ## getting specifics and storing as appropriate data types
-epochs=input("Enter number of epochs: ")    #number of epochs
-batch=input("Enter batch size: ")           #batch size
-thres_acc=input("Threshold accuracy: ")     #threshold accuracy for early stopping
-flag=input("Enter kmode index: ")
-kmode=int(flag)
-flag=str(kmode)
-epochs=int(epochs)
-batch=int(batch)
-thres_acc=float(thres_acc)
+epochs=1000
+#input("Enter number of epochs: ")    #number of epochs
+batch=64
+#input("Enter batch size: ")           #batch size
+thres_acc=0.99     #threshold accuracy for early stopping
+
 
 #loading dataset
-path = 'data/'
-pk_train0=np.loadtxt(path+'pk_train',usecols=kmode) #powerspectrum with sign
-pk_test0=np.loadtxt(path+'pk_test',usecols=kmode) #powerspectrum with sign
-params_train = np.loadtxt(path+'params_train')  #params train
-params_test=np.loadtxt(path+"params_test")
-k = np.loadtxt(path+'cross_k')
-k=k[kmode]                                     # k-values
-nbins = np.loadtxt(path+'cross_nbins')
-nbins=nbins[kmode]
+params=np.loadtxt(params_p)
+params[:,0]=[p*0.0073 for p in params[:,0]]
+params=np.log10(params)
 
-pk_train=np.empty((len(pk_train0),2))
-for i in range(len(pk_train0)):
-    if (pk_train0[i]<0):
-        pk_train[i,0]=0
-    else:
-        pk_train[i,0]=1
-    pk_train[i,1]=np.log10(np.abs(pk_train0[i]))
-params_train=np.log10(params_train)
+dpk=np.loadtxt(dpk_p)
+print("Before transform: ", dpk[0])
+dpk=tr(dpk)
+print("After transform: ",dpk[0])
+params_train,params_test,pk_train,pk_test = sm.train_test_split(params,dpk, test_size=0.1,shuffle=False)
 
-pk_test=np.empty((len(pk_test0),2))
-for i in range(len(pk_test0)):
-    if (pk_test0[i]<0):
-        pk_test[i,0]=0
-    else:
-        pk_test[i,0]=1
-    pk_test[i,1]=np.log10(np.abs(pk_test0[i]))
-params_test=np.log10(params_test)
 
-print(pk_test[0])
-print(pk_train[0])
+print("Test print: \n dpk test: ",pk_test[0],"\n dpk train: ",pk_train[0])
+print("Test print: \n params train: ",params_train[0],"\n params test: ",params_test[0])
+
 #building and training the model
-# %time
-pred=fn.build_model(params_train,pk_train,params_test,pk_test,epochs,batch,val_frac,thres_acc,HP['num_layers_'+flag],HP['units_'+flag],HP['dropout_'+flag],HP['dropout rate_'+flag],HP['lr_'+flag],HP['activation_'+flag],flag)
+pred=build_model(params_train,pk_train,params_test,pk_test,epochs,batch,val_frac,thres_acc,HP['num_layers'],HP['units'],HP['dropout'],
+                       HP['dropout rate'],HP['lr'],HP['activation'],HP['loss'],'amp')
 
+print("Test dpk: ",pk_test[0])
+print("Prediction: ",pred[0])
+pred_tr=inv_tr(pred)
+pk_test_tr=inv_tr(pk_test)
+print("Test pk [0] after inverse transform: ", pk_test_tr[0])
+print("Prediction (after inverse transform): ")
+print(pred_tr[0])
 
-# In[41]:
+with open('data/pk_test','w+') as f:
+    np.savetxt(f,pk_test_tr)
 
-pk_test[:,1]=np.power(pk_test[:,1],10)
-pred[:,1]=np.power(pred[:,1],10)
-print("raw prediction and test pk")
-print(pred[0])
-print(pk_test[0])
-
-
-
-# In[42]:
-#attaching signs to the pk values
-pred_sign=np.empty(len(pk_test))
-test_sign=np.empty(len(pk_test))
-for i in range(len(pk_test)):
-    if pred[i,0]<0.5:
-        pred_sign[i]=-1*pred[i,1]
-    else:
-        pred_sign[i]=pred[i,1]
-for i in range(len(pk_test)):
-    if pk_test[i,0]<0.5:
-        test_sign[i]=-1*pk_test[i,1]
-    else:
-        test_sign[i]=pk_test[i,1]
-
-print("test sign and pred sign")
-print(test_sign[0])
-print(pred_sign[0])
-#saving predictions to file
-with open("data/predictions_k"+str(kmode),"w+") as f:
-    np.savetxt(f,pred_sign,fmt="%.5f")
-
-# In[43]:
-
+with open("data/predictions","w+") as f:
+    np.savetxt(f,pred_tr)
 
 err_s=0
-for  i in range(len(pred)):
-    if pred[i,0]<0.5:
-        pred[i,0]=0
-    else:
-        pred[i,0]=1
-    if pred[i,0]==pk_test[i,0]:
-        err_s=err_s+1
-err_s=err_s/len(pred)
+c=int(len(pred[0])/2)
+#getting percentage of correct sign predictions
+for i in range(len(pred_tr)):
+    for j in range(c):
+        if pred_tr[i,j]==pk_test[i,j]:
+            err_s=err_s+1
+err_s=err_s/(len(pred_tr)*(len(pred_tr[0])/2))
 print("Percentage of signs predicted correctly: ",err_s*100)
 
-# err_m=(pred[:,1]-pk_test[:,1])/pk_test[:,1]
-# print("Average percentage error in magnitude  prediction is: ",100*np.mean(err_m))
-
-# In[ ]:
 #getting r2 score and nrmse for this model
-fn.r2(test_sign,pred_sign)
-fn.nrmse(test_sign,pred_sign)
+r2(pk_test_tr[:,5:],pred_tr[:,5:])
+nrmse(pk_test_tr[:,5:],pred_tr[:,5:])
+
+tt=time.time()-st
+print("Time taken: ",time.strftime("%H-%M-%S",time.gmtime(tt)))
