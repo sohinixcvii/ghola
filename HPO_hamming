@@ -1,0 +1,108 @@
+2023-07-07 02:06:41.350381
+Shape of npk:  (6828, 160)
+===================Tuning sign classification model=======================
+Results summary
+Results in sign_results/hamming
+Showing 10 best trials
+<keras_tuner.engine.objective.Objective object at 0x7fd5e5b88850>
+Trial summary
+Hyperparameters:
+num_layers: 1
+units: 256
+activation: relu
+dropout rate: 0.42593462934602855
+dropout: False
+lr: 0.01
+loss: mse
+Score: 0.6322742700576782
+Trial summary
+Hyperparameters:
+num_layers: 1
+units: 256
+activation: relu
+dropout rate: 0.4209599369121121
+dropout: False
+lr: 0.01
+loss: mse
+Score: 0.631818970044454
+Trial summary
+Hyperparameters:
+num_layers: 1
+units: 116
+activation: relu
+dropout rate: 0.44205826504228096
+dropout: False
+lr: 0.01
+loss: mse
+Score: 0.6317585508028666
+Trial summary
+Hyperparameters:
+num_layers: 1
+units: 256
+activation: relu
+dropout rate: 0.41996783907833557
+dropout: False
+lr: 0.01
+loss: mse
+Score: 0.6317499876022339
+Trial summary
+Hyperparameters:
+num_layers: 1
+units: 256
+activation: relu
+dropout rate: 0.42463020652997496
+dropout: False
+lr: 0.01
+loss: mse
+Score: 0.6316826542218527
+Trial summary
+Hyperparameters:
+num_layers: 1
+units: 256
+activation: relu
+dropout rate: 0.42374964995694675
+dropout: False
+lr: 0.01
+loss: mse
+Score: 0.6313927173614502
+Trial summary
+Hyperparameters:
+num_layers: 1
+units: 256
+activation: relu
+dropout rate: 0.32453196585258104
+dropout: False
+lr: 0.01
+loss: mse
+Score: 0.6309766372044882
+Trial summary
+Hyperparameters:
+num_layers: 1
+units: 256
+activation: relu
+dropout rate: 0.41809461878769405
+dropout: False
+lr: 0.01
+loss: mse
+Score: 0.630758802096049
+Trial summary
+Hyperparameters:
+num_layers: 1
+units: 256
+activation: relu
+dropout rate: 0.4233399923410689
+dropout: False
+lr: 0.01
+loss: mse
+Score: 0.6302968859672546
+Trial summary
+Hyperparameters:
+num_layers: 1
+units: 256
+activation: relu
+dropout rate: 0.4233033966416695
+dropout: False
+lr: 0.01
+loss: mse
+Score: 0.6301744977633158
+Time taken:  06-04-04

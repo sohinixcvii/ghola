@@ -1,0 +1,108 @@
+2023-07-07 02:12:45.179571
+Shape of npk:  (6828, 160)
+===================Tuning sign classification model=======================
+Results summary
+Results in sign_results/hamming_2
+Showing 10 best trials
+<keras_tuner.engine.objective.Objective object at 0x7f9f11488850>
+Trial summary
+Hyperparameters:
+num_layers: 1
+units: 512
+activation: relu
+dropout rate: 0.1
+dropout: False
+lr: 0.01
+loss: mse
+Score: 0.6339567303657532
+Trial summary
+Hyperparameters:
+num_layers: 1
+units: 512
+activation: relu
+dropout rate: 0.1
+dropout: False
+lr: 0.01
+loss: mse
+Score: 0.6338020165761312
+Trial summary
+Hyperparameters:
+num_layers: 1
+units: 512
+activation: relu
+dropout rate: 0.1
+dropout: False
+lr: 0.01
+loss: mse
+Score: 0.6321807106335958
+Trial summary
+Hyperparameters:
+num_layers: 1
+units: 512
+activation: relu
+dropout rate: 0.1
+dropout: False
+lr: 0.01
+loss: mse
+Score: 0.6319089333216349
+Trial summary
+Hyperparameters:
+num_layers: 1
+units: 512
+activation: relu
+dropout rate: 0.1
+dropout: False
+lr: 0.01
+loss: mse
+Score: 0.6314016779263815
+Trial summary
+Hyperparameters:
+num_layers: 1
+units: 512
+activation: relu
+dropout rate: 0.1
+dropout: False
+lr: 0.01
+loss: mse
+Score: 0.630509634812673
+Trial summary
+Hyperparameters:
+num_layers: 1
+units: 512
+activation: relu
+dropout rate: 0.1
+dropout: False
+lr: 0.01
+loss: mse
+Score: 0.6302516063054403
+Trial summary
+Hyperparameters:
+num_layers: 1
+units: 512
+activation: relu
+dropout rate: 0.1
+dropout: False
+lr: 0.01
+loss: mse
+Score: 0.6297988891601562
+Trial summary
+Hyperparameters:
+num_layers: 1
+units: 512
+activation: relu
+dropout rate: 0.1
+dropout: False
+lr: 0.01
+loss: mse
+Score: 0.6297558148701986
+Trial summary
+Hyperparameters:
+num_layers: 1
+units: 512
+activation: relu
+dropout rate: 0.1
+dropout: False
+lr: 0.01
+loss: mse
+Score: 0.6297530929247538
+Time taken:  08-16-17

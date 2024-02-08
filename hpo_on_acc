@@ -1,0 +1,117 @@
+Results summary
+Results in ham_results/hamming_2
+Showing 10 best trials
+Objective(name="accuracy", direction="max")
+
+Trial 09 summary
+Hyperparameters:
+num_layers: 41
+units: 432
+activation: elu
+dropout rate: 0.21722303421632155
+dropout: False
+lr: 2.1452139551290968e-05
+loss: categorical_crossentropy
+Score: 0.8793734908103943
+
+Trial 03 summary
+Hyperparameters:
+num_layers: 5
+units: 120
+activation: relu
+dropout rate: 0.3012510780447054
+dropout: True
+lr: 3.776503999738461e-06
+loss: categorical_crossentropy
+Score: 0.5866558287137499
+
+Trial 05 summary
+Hyperparameters:
+num_layers: 51
+units: 344
+activation: elu
+dropout rate: 0.4372176782625826
+dropout: False
+lr: 0.0007385893694097632
+loss: mse
+Score: 0.35801465064287186
+
+Trial 06 summary
+Hyperparameters:
+num_layers: 47
+units: 364
+activation: linear
+dropout rate: 0.20339470038430574
+dropout: False
+lr: 0.00029488569798696856
+loss: mse
+Score: 0.23474369943141937
+
+Trial 07 summary
+Hyperparameters:
+num_layers: 3
+units: 436
+activation: relu
+dropout rate: 0.15282423353167485
+dropout: False
+lr: 0.0018316517544224576
+loss: mse
+Score: 0.1732438306013743
+
+Trial 08 summary
+Hyperparameters:
+num_layers: 12
+units: 400
+activation: elu
+dropout rate: 0.29977071571629266
+dropout: True
+lr: 6.653245363683466e-05
+loss: mse
+Score: 0.16822620232899985
+
+Trial 01 summary
+Hyperparameters:
+num_layers: 41
+units: 172
+activation: elu
+dropout rate: 0.426098886165831
+dropout: True
+lr: 0.00013746863998917414
+loss: mse
+Score: 0.14693517734607062
+
+Trial 02 summary
+Hyperparameters:
+num_layers: 32
+units: 148
+activation: elu
+dropout rate: 0.2736061124803538
+dropout: True
+lr: 6.91818021925417e-06
+loss: mse
+Score: 0.11228641122579575
+
+Trial 00 summary
+Hyperparameters:
+num_layers: 54
+units: 344
+activation: elu
+dropout rate: 0.10736466580626702
+dropout: True
+lr: 6.298909935024997e-05
+loss: binary_crossentropy
+Score: 0.0821806328992049
+
+Trial 04 summary
+Hyperparameters:
+num_layers: 27
+units: 192
+activation: relu
+dropout rate: 0.4374898151870751
+dropout: True
+lr: 0.00019198262113009787
+loss: mse
+Score: 0.07526444147030513
+Time taken:  02-19-18
+
+Click to add a cell.
