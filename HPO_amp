@@ -1,0 +1,112 @@
+2023-06-28 20:28:42.580514
+=================================Tuning the amplitude model for version V3 using  BayesOpt  algorithm====================== 
+ 
+ 
+
+Transforming...
+Shape of k:  (5,) Shape of nbins:  (5,) Shape of npk:  (6828, 5)
+Results summary
+Results in amp_results/sign
+Showing 10 best trials
+<keras_tuner.engine.objective.Objective object at 0x7fbaf84d2440>
+Trial summary
+Hyperparameters:
+num_layers: 6
+units: 24
+activation: exponential
+dropout rate: 0.11021889328578204
+dropout: False
+lr: 0.00025200764762273495
+loss: mse
+Score: nan
+Trial summary
+Hyperparameters:
+num_layers: 27
+units: 160
+activation: softmax
+dropout rate: 0.3130806841889856
+dropout: False
+lr: 0.0022678651331913663
+loss: categorical_crossentropy
+Score: -1659.44482421875
+Trial summary
+Hyperparameters:
+num_layers: 14
+units: 204
+activation: softmax
+dropout rate: 0.2596387543225884
+dropout: False
+lr: 4.190633806914772e-05
+loss: categorical_crossentropy
+Score: -1540.613525390625
+Trial summary
+Hyperparameters:
+num_layers: 4
+units: 120
+activation: elu
+dropout rate: 0.2921844156462984
+dropout: True
+lr: 0.0016648982519479908
+loss: categorical_crossentropy
+Score: -1521.8269449869792
+Trial summary
+Hyperparameters:
+num_layers: 35
+units: 216
+activation: relu
+dropout rate: 0.258149875987294
+dropout: False
+lr: 8.094283381010404e-06
+loss: categorical_crossentropy
+Score: -1493.9745279947917
+Trial summary
+Hyperparameters:
+num_layers: 12
+units: 160
+activation: elu
+dropout rate: 0.24678272596841988
+dropout: True
+lr: 4.1447749213959554e-05
+loss: categorical_crossentropy
+Score: -1343.2785237630208
+Trial summary
+Hyperparameters:
+num_layers: 57
+units: 84
+activation: softmax
+dropout rate: 0.3337447581572046
+dropout: True
+lr: 3.566339219977294e-05
+loss: categorical_crossentropy
+Score: -1176.8994547526042
+Trial summary
+Hyperparameters:
+num_layers: 62
+units: 56
+activation: linear
+dropout rate: 0.1356241963428122
+dropout: False
+lr: 0.0009228232014008799
+loss: categorical_crossentropy
+Score: -1156.7722778320312
+Trial summary
+Hyperparameters:
+num_layers: 7
+units: 252
+activation: elu
+dropout rate: 0.10405259836535628
+dropout: False
+lr: 1.4960091735849622e-07
+loss: categorical_crossentropy
+Score: -1130.3843180338542
+Trial summary
+Hyperparameters:
+num_layers: 23
+units: 140
+activation: elu
+dropout rate: 0.47519368551630126
+dropout: True
+lr: 6.977611079206777e-05
+loss: categorical_crossentropy
+Score: -1056.946512858073
+Time taken:  05-08-16

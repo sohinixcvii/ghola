@@ -1,0 +1,8 @@
+Data is generated from grid search performed in the following range:
+Mhmin: 10-800 particles
+Nion: 10-200
+Rmfp: 1.12-
+
+cpk_err=cpk_dpk/sqrt(nbins)
+
+All data files are stored without preprocessing

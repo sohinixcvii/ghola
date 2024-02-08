@@ -1,0 +1,109 @@
+2023-06-29 16:19:51.416371
+Transforming...
+Shape of npk:  (6828, 5)
+===================Tuning sign classification model=======================
+Results summary
+Results in sign_results/sign
+Showing 10 best trials
+<keras_tuner.engine.objective.Objective object at 0x7f61e01aa110>
+Trial summary
+Hyperparameters:
+num_layers: 64
+units: 172
+activation: relu
+dropout rate: 0.4713945118704034
+dropout: True
+lr: 8.455907782847513e-06
+loss: mse
+Score: 0.6337130665779114
+Trial summary
+Hyperparameters:
+num_layers: 64
+units: 184
+activation: relu
+dropout rate: 0.45008888571625516
+dropout: True
+lr: 7.629975213385153e-06
+loss: mse
+Score: 0.6173718372980753
+Trial summary
+Hyperparameters:
+num_layers: 64
+units: 204
+activation: relu
+dropout rate: 0.43485611057710283
+dropout: True
+lr: 1.3156604502959119e-05
+loss: mse
+Score: 0.6158801118532816
+Trial summary
+Hyperparameters:
+num_layers: 24
+units: 16
+activation: relu
+dropout rate: 0.2902653680234164
+dropout: True
+lr: 0.01
+loss: mse
+Score: 0.6140493551890055
+Trial summary
+Hyperparameters:
+num_layers: 64
+units: 184
+activation: relu
+dropout rate: 0.44779745534953996
+dropout: True
+lr: 2.321660268079399e-05
+loss: mse
+Score: 0.6128288706143697
+Trial summary
+Hyperparameters:
+num_layers: 34
+units: 164
+activation: relu
+dropout rate: 0.2535161433963602
+dropout: True
+lr: 0.00045671401457831354
+loss: mse
+Score: 0.6118117769559225
+Trial summary
+Hyperparameters:
+num_layers: 42
+units: 192
+activation: relu
+dropout rate: 0.25853942916340455
+dropout: True
+lr: 0.0004913355427037766
+loss: mse
+Score: 0.6061160763104757
+Trial summary
+Hyperparameters:
+num_layers: 64
+units: 192
+activation: relu
+dropout rate: 0.5
+dropout: True
+lr: 8.633220827611748e-06
+loss: mse
+Score: 0.6023189624150594
+Trial summary
+Hyperparameters:
+num_layers: 64
+units: 180
+activation: relu
+dropout rate: 0.3891381796211252
+dropout: True
+lr: 8.115604451285046e-06
+loss: mse
+Score: 0.6019799113273621
+Trial summary
+Hyperparameters:
+num_layers: 63
+units: 148
+activation: relu
+dropout rate: 0.31229123223470157
+dropout: True
+lr: 7.434990586769126e-06
+loss: mse
+Score: 0.6006238063176473
+Time taken:  03-35-38
