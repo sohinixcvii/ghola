@@ -55,10 +55,10 @@ print("Test pk [0] after inverse transform: ", pk_test_tr[0])
 print("Prediction (after inverse transform): ")
 print(pred_tr[0])
 
-with open('data/pk_test','w+') as f:
+with open('data/pk_test_silva','w+') as f:
     np.savetxt(f,pk_test_tr)
 
-with open("data/predictions","w+") as f:
+with open("data/predictions_silva","w+") as f:
     np.savetxt(f,pred_tr)
 
 err_s=0

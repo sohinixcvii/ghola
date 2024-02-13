@@ -11,11 +11,11 @@ def n_rmse(y_true,y_pred):
 
 #Data paths
 path= 'data/' #path to input and output data directory
-dpk_p=path+'data_sign'
+dpk_p=path+'data_sign_silva_total'
 k_p=path+'k'
 n_p=path+'nbins'
 #params_p=path+'parameters'
-params_p=path+'parameters'
+params_p=path+'params_silva'
 #General specs
 test_frac=0.1
 val_frac=0.2
@@ -43,5 +43,5 @@ HP={'num_layers':11,
 'dropout rate':0.4705509667836242,
 'dropout':True,
 'lr':0.0021456397090001272,
-'loss': 'root_mean_squared_error',
+'loss': 'mse',
 }
