@@ -117,7 +117,7 @@ class Likelihood_Module(object):
         diff = np.subtract(model_th, self.data).reshape([1, -1])
         rmse = np.sqrt(np.mean(np.square(np.dot(self.cov_inv,diff.T))))
         logl = -rmse / 2.0
-        return logl
+        return np.asscalar(logl)
     
     
     @staticmethod
@@ -217,7 +217,7 @@ print("True parameters are: ",params_test[i])
 print("True pk is: ",fn_t)
 
 # In[ ]:
-s=20000
+s=200
 w=2
 print("Number of steps: ",s,"\n Number of walkers: ",w)
 # s=input("Enter number of steps: ")
