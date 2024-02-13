@@ -38,7 +38,7 @@ prior= Params(('Mhmin',[4.56,0.073,5.99,0.073]),
 
 # In[3]:
 
-
+model = ks.models.load_model('cross_model.h5')
 class Core_Module(object):
     def __init__(self,model_name):
         self.model=ks.models.load_model(model_name)
@@ -51,15 +51,14 @@ class Core_Module(object):
         params = np.array([i for i in par])
         params=np.log10(params)
         params = np.reshape(params, (1, len(par.keys)))
-        
-
-        model = ks.models.load_model('cross_model.h5')
 
         pred=model.predict(params, verbose=0).reshape([1,10])
         pred=inv_tr2(pred)
 
         model_th=np.array(pred)
         model_th=model_th.reshape([1,5])
+        print(model_th)
+        print(params)
 
         ctx.add("model_th",model_th)
 
@@ -200,15 +199,15 @@ class RunMCMC:
 
 # In[4]:
 
-print("Attempting MSE likelihood")
-pk=np.loadtxt('data/dpk_amp_total')
+print("Attempting RMSE likelihood for silva et al")
+pk=np.loadtxt('data/data_amp_total_silva')
 nbins=np.loadtxt(path+'nbins')
 params_test=np.loadtxt(params_p)
 params_test[:,0]=[p*0.0073 for p in params_test[:,0]]
-nbins=nbins[[2,3,4,5,6]]
+# nbins=nbins[[2,3,4,5,6]]
 # i=input("Enter the index: ")
 # i=[int(i)]
-i=[1000]
+i=[4792]
 # i=[np.random.randint(low=0,high=6828,size=1)]
 #i=np.random.randint(low=0,high=7200,size=1)
 fn_t=pk[i]

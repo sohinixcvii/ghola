@@ -49,13 +49,13 @@ def inv_tr2(y):
 def build_model(params_train,pk_train,params_test,pk_test,epochs,
         batch,validation,thres_acc,layers,neurons,dropout,dropout_rate,lr,activ,loss,type):
     st_f=time.time()
-    opt=ks.optimizers.Adam(learning_rate=lr)
+    opt=tf.keras.optimizers.legacy.Adam(learning_rate=lr) #Optimized for M2 mac
     if type=='sign':
         es=EarlyStopping(monitor='accuracy',baseline=None,patience=20,verbose=0,min_delta=0.0001,mode='max',)
         mc=ModelCheckpoint('sign_bestmodel',monitor='accuracy',save_best_only=True,verbose=0)
     else:  
         es=EarlyStopping(monitor='loss',baseline=None,patience=20,verbose=0,min_delta=0.0001,mode='min',)
-        mc=ModelCheckpoint('cross_bestmodel',monitor='loss',save_best_only=True,verbose=0)
+        mc=ModelCheckpoint('cross_bestmodel_silva',monitor='loss',save_best_only=True,verbose=0)
     model.add(dense(3,input_dim=3,activation='linear'))
     #model.add(dense(28,activation='elu'))
     for i in range(layers):
@@ -72,8 +72,8 @@ def build_model(params_train,pk_train,params_test,pk_test,epochs,
     else:
         model.compile(loss=loss,optimizer=opt,metrics=target_mod)
         history=model.fit(params_train,pk_train,validation_split=validation,epochs=epochs,verbose=2,callbacks=[es,mc],batch_size=batch, shuffle=False)
-        np.save("cross_history",history.history)
-        ks.models.save_model(model,'cross_model.h5')
+        np.save("cross_history_silva",history.history)
+        ks.models.save_model(model,'cross_model_silva.h5')
     # lm=ks.models.load_model('k0_model.h5')
     train_acc=model.evaluate(params_train,pk_train,verbose=0)
     test_acc=model.evaluate(params_test,pk_test,verbose=0)
