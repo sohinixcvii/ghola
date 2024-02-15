@@ -31,7 +31,9 @@ thres_acc=0.99     #threshold accuracy for early stopping
 #loading dataset
 params=np.loadtxt(params_p)
 params[:,0]=[p*0.0073 for p in params[:,0]]
-params=np.log10(params)
+# params=np.log10(params)
+for p in range(3):
+    params[:,p]=par_tr_std_sc(params[:,p])
 
 dpk=np.loadtxt(dpk_p)
 print("Before transform: ", dpk[0])
