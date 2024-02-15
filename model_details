@@ -1,0 +1,8 @@
+Model details:
+
+cross_model_silva.h5: No zeros, standard scaling
+cross_model_silva_total.h5: Contains 0's in original state, log scaling
+cross_model_silva_v1.h5: shuffle off, Doesn't contain 0's, log scaling
+cross_model_silva_v2.h5: shuffle off, All dpk<1e-3 set to 0, log scaling
+cross_model_silva_v3.h5: shuffle off, All dpk<1e-3 set to 0, standard scaling
+cross_model_silva_v4.h5: same as v3, shuffle on

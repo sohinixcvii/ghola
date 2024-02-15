@@ -14,6 +14,17 @@ from tqdm import tqdm
 model=ks.models.Sequential()
 dense=ks.layers.Dense
 
+params=np.loadtxt('data/params_silva')
+params[:,0]=[p*0.0073 for p in params[:,0]]
+means=[np.mean(params[:,0]),np.mean(params[:,1]),np.mean(params[:,2])]
+stds=[np.std(params[:,0]),np.std(params[:,1]),np.std(params[:,2])]
+
+def par_tr_std_sc(par):
+    return (par-np.mean(par))/np.std(par)
+
+def par_mcmc(par):
+    return (par-means)/stds
+
 def tr(data):
     data[:,5:]=data[:,5:]/100
     return data
@@ -54,7 +65,7 @@ def build_model(params_train,pk_train,params_test,pk_test,epochs,
         es=EarlyStopping(monitor='accuracy',baseline=None,patience=20,verbose=0,min_delta=0.0001,mode='max',)
         mc=ModelCheckpoint('sign_bestmodel',monitor='accuracy',save_best_only=True,verbose=0)
     else:  
-        es=EarlyStopping(monitor='loss',baseline=None,patience=20,verbose=0,min_delta=0.0001,mode='min',)
+        es=EarlyStopping(monitor='loss',baseline=None,patience=40,verbose=0,min_delta=0.0001,mode='min',)
         mc=ModelCheckpoint('cross_bestmodel_silva',monitor='loss',save_best_only=True,verbose=0)
     model.add(dense(3,input_dim=3,activation='linear'))
     #model.add(dense(28,activation='elu'))
@@ -71,7 +82,7 @@ def build_model(params_train,pk_train,params_test,pk_test,epochs,
         ks.models.save_model(model,'sign_model.h5')
     else:
         model.compile(loss=loss,optimizer=opt,metrics=target_mod)
-        history=model.fit(params_train,pk_train,validation_split=validation,epochs=epochs,verbose=2,callbacks=[es,mc],batch_size=batch, shuffle=False)
+        history=model.fit(params_train,pk_train,validation_split=validation,epochs=epochs,verbose=2,callbacks=[es,mc],batch_size=batch, shuffle=True)
         np.save("cross_history_silva",history.history)
         ks.models.save_model(model,'cross_model_silva.h5')
     # lm=ks.models.load_model('k0_model.h5')

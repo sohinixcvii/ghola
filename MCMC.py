@@ -30,9 +30,9 @@ os.environ['TF_CPP_MIN_LOG_LEVEL'] = '2'
 # In[2]:
 
 
-prior= Params(('Mhmin',[4.56,0.073,5.99,0.073]),
-              ('Nion', [117,10.0,200,0.2]),
-              ('Rmfp',[6.0,1.12,40.32,1.0]))
+prior= Params(('Mhmin',[2.95,0.073,5.99,0.17510470007707432]),  #starts from mean and takes steps=0.1*std
+              ('Nion', [109.95,10.0,200,5.46580897393805]),
+              ('Rmfp',[20.71,1.12,40.32,1.12]))
 #peak, min., max., jump
 
 
@@ -49,7 +49,7 @@ class Core_Module(object):
         ctx.add('params',par)
 
         params = np.array([i for i in par])
-        params=np.log10(params)
+        params=par_mcmc(params)
         params = np.reshape(params, (1, len(par.keys)))
 
         pred=model.predict(params, verbose=0).reshape([1,10])
@@ -57,8 +57,8 @@ class Core_Module(object):
 
         model_th=np.array(pred)
         model_th=model_th.reshape([1,5])
-        print(model_th)
-        print(params)
+        # print(model_th)
+        # print(params)
 
         ctx.add("model_th",model_th)
 
@@ -99,11 +99,11 @@ class Likelihood_Module(object):
 
     #MSE LIKELIHOOD
     # def computeLikelihood(self, ctx):
-    #         model_th = ctx.get('model_th')
-    #         diff = np.subtract(model_th, self.data).reshape([1, -1])
-    #         mse = np.mean(np.square(diff))
-    #         logl = -mse / 2.0
-    #         return logl
+    #     model_th = ctx.get('model_th')
+    #     diff = np.subtract(model_th, self.data).reshape([1, -1])
+    #     mse = np.mean(np.dot(self.cov_inv,diff.T))
+    #     logl = -mse / 2.0
+    #     return logl
     # #OG RMSE LIKELIHOOD
     # def computeLikelihood(self, ctx):
     #     model_th = ctx.get('model_th')
@@ -117,7 +117,7 @@ class Likelihood_Module(object):
         diff = np.subtract(model_th, self.data).reshape([1, -1])
         rmse = np.sqrt(np.mean(np.square(np.dot(self.cov_inv,diff.T))))
         logl = -rmse / 2.0
-        return np.asscalar(logl)
+        return logl.item()
     
     
     @staticmethod
@@ -201,24 +201,22 @@ class RunMCMC:
 
 print("Attempting RMSE likelihood for silva et al")
 pk=np.loadtxt('data/data_amp_total_silva')
-nbins=np.loadtxt(path+'nbins')
-params_test=np.loadtxt(params_p)
+nbins=np.loadtxt('data/nbins')
+params_test=np.loadtxt('data/params_silva')
 params_test[:,0]=[p*0.0073 for p in params_test[:,0]]
 # nbins=nbins[[2,3,4,5,6]]
 # i=input("Enter the index: ")
 # i=[int(i)]
-i=[4792]
+i=[6589,5716,5782,3844,6853,3089,7190]
 # i=[np.random.randint(low=0,high=6828,size=1)]
 #i=np.random.randint(low=0,high=7200,size=1)
 fn_t=pk[i]
-print(np.shape(fn_t))
 print("Chosen indices: ",i)
 print("True parameters are: ",params_test[i])
 print("True pk is: ",fn_t)
 
-# In[ ]:
-s=200
-w=2
+s=2000
+w=6
 print("Number of steps: ",s,"\n Number of walkers: ",w)
 # s=input("Enter number of steps: ")
 # w=input("Enter number of walkers: ")
@@ -233,20 +231,18 @@ for el in range(len(i)):
     tt_l=time.time()-st_l
     print("Time taken for loop ",i[el],":",time.strftime("%H-%M-%S",time.gmtime(tt_l)))
 
-tt=time.time()-st
-print("Total time taken: ",time.strftime("%H-%M-%M",time.gmtime(tt)))
-for m in i:
-    mcmc_op=np.loadtxt('pk'+str(m)+'.out',skiprows=0.1*s*w) #sample saved with name 'model num.out'
-    truth = params_test[m]
-    mpl.rcParams['figure.facecolor']='white'
+# for m in i:
+#     mcmc_op=np.loadtxt('pk'+str(m)+'.out',skiprows=0.1*s*w) #sample saved with name 'model num.out'
+#     truth = params_test[m]
+#     mpl.rcParams['figure.facecolor']='white'
 
-    c = ChainConsumer()
-    c.add_chain(mcmc_op, parameters=[r"$M_{(h, {\rm min})}(\rm 10^{10} M_\odot)$",r'Nion',r'Rmfp'],
-                    name='CV+Noise',color='#F28482')
-    c.configure(label_font_size=18,linestyles='-',linewidths=2, tick_font_size=18,shade_alpha=1, )
-    c.configure_truth(color='k', ls=":", lw=1.5)
+#     c = ChainConsumer()
+#     c.add_chain(mcmc_op, parameters=[r"$M_{(h, {\rm min})}(\rm 10^{10} M_\odot)$",r'Nion',r'Rmfp'],
+#                     name='CV+Noise',color='#F28482')
+#     c.configure(label_font_size=18,linestyles='-',linewidths=2, tick_font_size=18,shade_alpha=1, )
+#     c.configure_truth(color='k', ls=":", lw=1.5)
 
-    fig = c.plotter.plot(truth=truth)
-    fig.set_size_inches(5 + fig.get_size_inches())
-    plt.savefig('im_'+str(m)+'_V4.png',bbox_inches='tight',dpi=100)
+#     fig = c.plotter.plot(truth=truth)
+#     fig.set_size_inches(5 + fig.get_size_inches())
+#     plt.savefig('im_'+str(m)+'_V4.png',bbox_inches='tight',dpi=100)
 
