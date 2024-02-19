@@ -1,0 +1,123 @@
+2024-02-16 16:35:43.832481
+Shape of params: (7204, 3) Shape of data:  (7204, 10)
+
+ 
+ 
+ 
+ Tuning prediction model
+Reloading Tuner from amp_results/silva/tuner0.json
+Results summary
+Results in amp_results/silva
+Showing 10 best trials
+Objective(name="loss", direction="min")
+
+Trial 003 summary
+Hyperparameters:
+num_layers: 9
+units: 224
+activation: elu
+dropout rate: 0.16648577422673816
+dropout: True
+lr: 0.00039101813560768315
+loss: mse
+Score: 0.05713924517234167
+
+Trial 026 summary
+Hyperparameters:
+num_layers: 34
+units: 152
+activation: relu
+dropout rate: 0.4417157752695431
+dropout: True
+lr: 3.082861090073285e-05
+loss: mse
+Score: 0.08286188294490178
+
+Trial 017 summary
+Hyperparameters:
+num_layers: 26
+units: 152
+activation: linear
+dropout rate: 0.2645876624501265
+dropout: True
+lr: 0.00010670279812910821
+loss: mse
+Score: 0.09103583544492722
+
+Trial 011 summary
+Hyperparameters:
+num_layers: 49
+units: 56
+activation: linear
+dropout rate: 0.28367626926346606
+dropout: False
+lr: 9.72014345427166e-07
+loss: mse
+Score: 0.09549099703629811
+
+Trial 027 summary
+Hyperparameters:
+num_layers: 45
+units: 200
+activation: elu
+dropout rate: 0.31656251624860343
+dropout: True
+lr: 6.349843259615755e-07
+loss: mse
+Score: 0.09579252948363622
+
+Trial 002 summary
+Hyperparameters:
+num_layers: 21
+units: 184
+activation: linear
+dropout rate: 0.29272270870542916
+dropout: True
+lr: 9.73966628325899e-07
+loss: mse
+Score: 0.09781543910503387
+
+Trial 009 summary
+Hyperparameters:
+num_layers: 13
+units: 156
+activation: elu
+dropout rate: 0.2660424350755699
+dropout: True
+lr: 7.141777114009236e-07
+loss: mse
+Score: 0.09997841467459996
+
+Trial 021 summary
+Hyperparameters:
+num_layers: 22
+units: 172
+activation: elu
+dropout rate: 0.32132158811647815
+dropout: False
+lr: 1.5594494289797807e-07
+loss: mse
+Score: 0.10058103253444035
+
+Trial 015 summary
+Hyperparameters:
+num_layers: 14
+units: 176
+activation: softmax
+dropout rate: 0.2731240271343758
+dropout: True
+lr: 0.0007010475685915952
+loss: mse
+Score: 0.11042226105928421
+
+Trial 014 summary
+Hyperparameters:
+num_layers: 20
+units: 132
+activation: softmax
+dropout rate: 0.1917336358006123
+dropout: False
+lr: 2.392197345758232e-05
+loss: mse
+Score: 0.12124570707480113
+Time taken:  00-00-00

@@ -62,7 +62,7 @@ def build_model(params_train,pk_train,params_test,pk_test,epochs,
     st_f=time.time()
     opt=tf.keras.optimizers.legacy.Adam(learning_rate=lr) #Optimized for M2 mac
     if type=='sign':
-        es=EarlyStopping(monitor='accuracy',baseline=None,patience=20,verbose=0,min_delta=0.0001,mode='max',)
+        es=EarlyStopping(monitor='accuracy',baseline=None,patience=50,verbose=0,min_delta=0.0001,mode='max',)
         mc=ModelCheckpoint('sign_bestmodel',monitor='accuracy',save_best_only=True,verbose=0)
     else:  
         es=EarlyStopping(monitor='loss',baseline=None,patience=40,verbose=0,min_delta=0.0001,mode='min',)
