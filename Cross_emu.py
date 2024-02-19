@@ -39,7 +39,7 @@ dpk=np.loadtxt(dpk_p)
 print("Before transform: ", dpk[0])
 dpk=tr(dpk)
 print("After transform: ",dpk[0])
-params_train,params_test,pk_train,pk_test = sm.train_test_split(params,dpk, test_size=0.1,shuffle=False)
+params_train,params_test,pk_train,pk_test = sm.train_test_split(params,dpk, test_size=0.1,shuffle=True)
 
 
 print("Test print: \n dpk test: ",pk_test[0],"\n dpk train: ",pk_train[0])

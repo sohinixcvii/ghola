@@ -45,7 +45,7 @@ def build_model(hp):
     #Defining optimizer learning rate as a hyperparameters
     learning_rate=hp.Float("lr",min_value=lr_range[0],max_value=lr_range[1],sampling='log')
     model.compile(
-                optimizer=keras.optimizers.Adam(learning_rate=learning_rate),
+                optimizer=keras.optimizers.legacy.Adam(learning_rate=learning_rate),
                 loss=hp.Choice("loss",['mse','categorical_crossentropy','binary_crossentropy']),
                 metrics=["accuracy","mse"]
                 )
@@ -87,22 +87,21 @@ k=np.loadtxt(k_p)
 #loading and transforming parameters
 params=np.loadtxt(params_p)         #params
 params[:,0]=[p*0.0073 for p in params[:,0]]
-params=np.log10(params)
+params=par_tr_std_sc(params)
 
-print("Shape of k: ",np.shape(k),"Shape of nbins: ", np.shape(n),"Shape of npk: ",np.shape(data))
+print("Shape of params:",params.shape, "Shape of data: ",np.shape(data))
 
 
-'''----------------------Tuning amplitude prediction model------------------------------------'''
 print("\n \n \n \n Tuning prediction model")
 #Splitting whole dataset into training set and test set. 90% split
-params_traino,params_test,pk_traino,pk_test = sm.train_test_split(params,pk, test_size=test_frac,shuffle=True)
+params_traino,params_test,pk_traino,pk_test = sm.train_test_split(params,data, test_size=test_frac,shuffle=True)
 
 #Splitting training set for validation and training (required for hyperparameter optimization)
 params_train,params_val,pk_train,pk_val = sm.train_test_split(params_traino,pk_traino, test_size=val_frac,shuffle=True)
 
 tuner=model_tuner(target,'amp_results',tuner_choice)
 #Performing the optimization and printing results. Takes at least 30 mins. 
-tuner.search(params_train, pk_train, epochs=train_epochs, validation_data=(params_val, pk_val),verbose=0)
+# tuner.search(params_train, pk_train, epochs=train_epochs, validation_data=(params_val, pk_val),verbose=0)
 tuner.results_summary()
 
 tt=time.time()-st

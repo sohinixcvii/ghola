@@ -25,8 +25,8 @@ target='loss'
 
 #Hyperparameter optimization
 # kmode=0 #int value, kmode index/index array
-dir_name='HPO_res_sign'
-mod_name='sign' #model name to save files with
+dir_name='HPO_silva_cross'
+mod_name='silva' #model name to save files with
 tuner_choice= 'BayesOpt' #Which tuner to use. 'HyperBand' or 'BayesOpt'
 layer_range=[1,64] #search space for number of layers [min,max]
 neuron_range=[16,256] #search space for number of neurons [min,max]

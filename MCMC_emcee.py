@@ -65,9 +65,9 @@ def log_probability(params, data, nbins):
 
 # Initializing the sampler
 ndim = 3  # Number of parameters
-nwalkers = 32  # Number of MCMC walkers
+nwalkers = 50  # Number of MCMC walkers
 nburn = 300 # Number of burn-in steps
-nsteps = 3000  # Number of steps to run
+nsteps = 4000  # Number of steps to run
 
 # Initial positions of the walkers
 starting=[[2.95,109.95,20.71]]  # these are means of each param
