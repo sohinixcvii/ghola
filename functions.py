@@ -10,7 +10,7 @@ from ann_input import *
 from sklearn.metrics import *
 import time
 from tqdm import tqdm
-
+import os
 model=ks.models.Sequential()
 dense=ks.layers.Dense
 
@@ -168,3 +168,51 @@ def nrmse(y_true, y_pred):
         [float]: normalized root mean square error
     """
     print("NRMSE is: ", rmse(y_true, y_pred) / (y_true.max() - y_true.min()))
+
+def history_plot(his_fn='cross_history_silva.npy'):
+    # Load the history
+    history_array = np.load(his_fn, allow_pickle=True)
+
+    # Access the first (and only) item in the array to get the dictionary
+    history_dict = history_array.item()
+
+    # Now you can access the data in the dictionary
+    loss = history_dict['loss']
+    val_loss = history_dict['val_loss']
+    accuracy = history_dict['root_mean_squared_error']
+    val_accuracy = history_dict['val_root_mean_squared_error']
+
+    # Continue with your processing...
+
+    # Set the font and font size
+    mpl.rcParams['font.family'] = 'Times New Roman'
+    mpl.rcParams['font.size']=15
+
+    # Plot training and validation loss
+    plt.figure(figsize=(12, 6))
+
+    plt.subplot(1, 2, 1)
+    plt.plot(loss, label='Training Loss',c='magenta')
+    plt.plot(val_loss, label='Validation Loss',c='cyan')
+    plt.title('Training and Validation Loss')
+    plt.xlabel('Epochs')
+    plt.ylabel('Loss')
+    plt.legend()
+    plt.grid(ls='dotted',lw=0.4)
+
+    # Plot training and validation accuracy
+    plt.subplot(1, 2, 2)
+    plt.plot(accuracy, label='Training Accuracy',c='magenta')
+    plt.plot(val_accuracy, label='Validation Accuracy',c='cyan')
+    plt.title('Training and Validation Accuracy')
+    plt.xlabel('Epochs')
+    plt.ylabel('Accuracy')
+    plt.legend()
+
+    plt.grid(ls='dotted',lw=0.4)
+    plt.tight_layout()
+    try:
+        os.mkdir('figures')
+    except:
+        pass
+    plt.savefig("figures/history.pdf",bbox_inches='tight',dpi=300)
