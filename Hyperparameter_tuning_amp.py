@@ -44,6 +44,8 @@ def build_model(hp):
     model.add(keras.layers.Dense(10,activation='linear'))
     #Defining optimizer learning rate as a hyperparameters
     learning_rate=hp.Float("lr",min_value=lr_range[0],max_value=lr_range[1],sampling='log')
+    es=EarlyStopping(monitor='accuracy',baseline=None,patience=50,verbose=0,min_delta=0.0001,mode='max',)
+    mc=ModelCheckpoint('sign_bestmodel',monitor='accuracy',save_best_only=True,verbose=0)
     model.compile(
                 optimizer=keras.optimizers.legacy.Adam(learning_rate=learning_rate),
                 loss=hp.Choice("loss",['mse','categorical_crossentropy','binary_crossentropy']),
@@ -59,8 +61,8 @@ def model_tuner(target,dir_name,tuner_choice):
         tuner=keras_tuner.Hyperband(
             hypermodel=build_model,
             objective=target,
-            max_epochs=2,
-            factor=2,
+            max_epochs=100,
+            factor=3,
             hyperband_iterations=3,
             # seed=None,
             # hyperparameters=None,
@@ -70,6 +72,7 @@ def model_tuner(target,dir_name,tuner_choice):
             )
     elif tuner_choice=='BayesOpt':
         tuner = keras_tuner.BayesianOptimization(
+
                     hypermodel=build_model,
                     objective=target,
                     max_trials=100,
@@ -101,7 +104,7 @@ params_train,params_val,pk_train,pk_val = sm.train_test_split(params_traino,pk_t
 
 tuner=model_tuner(target,'amp_results',tuner_choice)
 #Performing the optimization and printing results. Takes at least 30 mins. 
-# tuner.search(params_train, pk_train, epochs=train_epochs, validation_data=(params_val, pk_val),verbose=0)
+tuner.search(params_train, pk_train, epochs=train_epochs, validation_data=(params_val, pk_val),verbose=0)
 tuner.results_summary()
 
 tt=time.time()-st

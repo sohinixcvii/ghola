@@ -1,0 +1,166 @@
+2024-02-20 11:48:47.240999
+Shape of params: (7204, 3) Shape of data:  (7204, 10)
+
+ 
+ 
+ 
+ Tuning prediction model
+Reloading Tuner from ./untitled_project/tuner0.json
+Results summary
+Results in ./untitled_project
+Showing 10 best trials
+Objective(name="loss", direction="min")
+
+Trial 0002 summary
+Hyperparameters:
+num_layers: 23
+units: 176
+activation: elu
+dropout rate: 0.26024304466511494
+dropout: True
+lr: 3.385109364728587e-05
+loss: mse
+tuner/epochs: 2
+tuner/initial_epoch: 1
+tuner/bracket: 1
+tuner/round: 1
+tuner/trial_id: 0000
+Score: 0.09651956707239151
+
+Trial 0007 summary
+Hyperparameters:
+num_layers: 5
+units: 144
+activation: linear
+dropout rate: 0.490306558668144
+dropout: True
+lr: 0.007840898867767891
+loss: mse
+tuner/epochs: 2
+tuner/initial_epoch: 1
+tuner/bracket: 1
+tuner/round: 1
+tuner/trial_id: 0006
+Score: 0.09737812727689743
+
+Trial 0000 summary
+Hyperparameters:
+num_layers: 23
+units: 176
+activation: elu
+dropout rate: 0.26024304466511494
+dropout: True
+lr: 3.385109364728587e-05
+loss: mse
+tuner/epochs: 1
+tuner/initial_epoch: 0
+tuner/bracket: 1
+tuner/round: 0
+Score: 0.10408805310726166
+
+Trial 0009 summary
+Hyperparameters:
+num_layers: 43
+units: 212
+activation: relu
+dropout rate: 0.2798280114335867
+dropout: False
+lr: 0.0003870506612095297
+loss: mse
+tuner/epochs: 2
+tuner/initial_epoch: 0
+tuner/bracket: 0
+tuner/round: 0
+Score: 0.10972330719232559
+
+Trial 0006 summary
+Hyperparameters:
+num_layers: 5
+units: 144
+activation: linear
+dropout rate: 0.490306558668144
+dropout: True
+lr: 0.007840898867767891
+loss: mse
+tuner/epochs: 1
+tuner/initial_epoch: 0
+tuner/bracket: 1
+tuner/round: 0
+Score: 0.15833577513694763
+
+Trial 0005 summary
+Hyperparameters:
+num_layers: 18
+units: 176
+activation: linear
+dropout rate: 0.31402339093991005
+dropout: False
+lr: 3.2564667892327866e-08
+loss: mse
+tuner/epochs: 1
+tuner/initial_epoch: 0
+tuner/bracket: 1
+tuner/round: 0
+Score: 0.2521895468235016
+
+Trial 0001 summary
+Hyperparameters:
+num_layers: 2
+units: 56
+activation: elu
+dropout rate: 0.44265476667855586
+dropout: True
+lr: 4.1435117861443004e-08
+loss: mse
+tuner/epochs: 1
+tuner/initial_epoch: 0
+tuner/bracket: 1
+tuner/round: 0
+Score: 0.4431196451187134
+
+Trial 0003 summary
+Hyperparameters:
+num_layers: 44
+units: 40
+activation: linear
+dropout rate: 0.33544044567196296
+dropout: True
+lr: 0.00013828551180615581
+loss: binary_crossentropy
+tuner/epochs: 2
+tuner/initial_epoch: 0
+tuner/bracket: 0
+tuner/round: 0
+Score: 1.1918081045150757
+
+Trial 0013 summary
+Hyperparameters:
+num_layers: 24
+units: 24
+activation: linear
+dropout rate: 0.4630429936405126
+dropout: True
+lr: 6.788769839296765e-06
+loss: binary_crossentropy
+tuner/epochs: 2
+tuner/initial_epoch: 0
+tuner/bracket: 0
+tuner/round: 0
+Score: 1.9007275104522705
+
+Trial 0012 summary
+Hyperparameters:
+num_layers: 22
+units: 216
+activation: elu
+dropout rate: 0.2508073367846533
+dropout: True
+lr: 0.0004567829698011814
+loss: categorical_crossentropy
+tuner/epochs: 2
+tuner/initial_epoch: 1
+tuner/bracket: 1
+tuner/round: 1
+tuner/trial_id: 0011
+Score: 10.409187316894531
+Time taken:  00-00-00
