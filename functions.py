@@ -77,7 +77,7 @@ def build_model(params_train,pk_train,params_test,pk_test,epochs,
     
     if type=='sign':
         model.compile(loss=loss,optimizer=opt,metrics='accuracy')
-        history=model.fit(params_train,pk_train,validation_split=validation,epochs=epochs,verbose=2,callbacks=[es,mc],batch_size=batch, shuffle=False)
+        history=model.fit(params_train,pk_train,validation_split=validation,epochs=epochs,verbose=2,callbacks=[es,mc],batch_size=batch, shuffle=True)
         np.save("sign_history",history.history)
         ks.models.save_model(model,'sign_model.h5')
     else:
