@@ -63,11 +63,12 @@ def model_tuner(target,dir_name,tuner_choice):
             objective=target,
             max_epochs=100,
             factor=3,
-            hyperband_iterations=3,
+            hyperband_iterations=2,
             # seed=None,
             # hyperparameters=None,
             tune_new_entries=True,
             allow_new_entries=True,
+            max_consecutive_failed_trials=20
             # **kwargs
             )
     elif tuner_choice=='BayesOpt':
@@ -78,7 +79,8 @@ def model_tuner(target,dir_name,tuner_choice):
                     max_trials=100,
                     executions_per_trial=3,
                     directory=dir_name,
-                    project_name=mod_name
+                    project_name=mod_name,
+                    max_consecutive_failed_trials=20
                     )
     return tuner
 
@@ -104,7 +106,7 @@ params_train,params_val,pk_train,pk_val = sm.train_test_split(params_traino,pk_t
 
 tuner=model_tuner(target,'amp_results',tuner_choice)
 #Performing the optimization and printing results. Takes at least 30 mins. 
-tuner.search(params_train, pk_train, epochs=train_epochs, validation_data=(params_val, pk_val),verbose=0)
+#tuner.search(params_train, pk_train, epochs=train_epochs, validation_data=(params_val, pk_val),verbose=0)
 tuner.results_summary()
 
 tt=time.time()-st
