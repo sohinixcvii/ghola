@@ -37,11 +37,22 @@ activ_range=['relu','elu','softmax','exponential','linear'] #list of activation 
 #hyper parameters (from HPO results):
 #target_mod='loss'
 target_mod=keras.metrics.RootMeanSquaredError() #target of build_model function
-HP={'num_layers':11,
-'units':188,
-'activation':'relu',
-'dropout rate':0.4705509667836242,
-'dropout':True,
-'lr':0.0021456397090001272,
+'''Old params'''
+# HP={'num_layers':11,
+# 'units':188,
+# 'activation':'relu',
+# 'dropout rate':0.4705509667836242,
+# 'dropout':True,
+# 'lr':0.0021456397090001272,
+# 'loss': 'mse',
+# }
+
+'''New params'''
+HP={'num_layers':52,
+'units':72,
+'activation':'elu',
+'dropout rate':0.15792182365059726,
+'dropout':False,
+'lr':2.0235139125441807e-05,
 'loss': 'mse',
 }

@@ -12,8 +12,8 @@ nbins = np.loadtxt('data/nbins')
 params_test=np.loadtxt('data/params_silva')
 params_test[:,0]=[p*0.0073 for p in params_test[:,0]]
 
-i=[6589,5716,1050,5782,3844,6853,3089,7190]
-
+# i=[6589,5716,1050,5782,3844,6853,3089,7190]
+i=[1072, 2215,247]
 prior_bounds = {
     "mhmin": (0.073, 5.99),  # Min and max values for mhmin
     "nion": (10, 200),     # Min and max values for nion
@@ -27,7 +27,7 @@ nwalkers_cosmo=6
 nburn = 300 # Number of burn-in steps
 nsteps = 4000  # Number of steps to run
 # model_names=('cross_model.h5','cross_model_silva.h5','cross_model_silva_v1.h5','cross_model_silva_v2.h5','cross_model_total_silva.h5')
-mod_names='cross_model_silva_v3.h5' #,'cross_model_silva_v4.h5']
+mod_names='cross_model_silva_v5.h5' #,'cross_model_silva_v4.h5']
 
 # Initial positions of the walkers
 starting=[[2.95,109.95,20.71]]  # these are means of each param
