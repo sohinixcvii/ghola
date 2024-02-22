@@ -38,7 +38,7 @@ for el in range(len(i)):
     tt_l=time.time()-st_l
     os.rename('pk'+str(i[el])+'.out','CosmoHammer_results/pk'+str(i[el])+'.out')
     os.rename('pk'+str(i[el])+'prob.out','CosmoHammer_results/pk'+str(i[el])+'prob.out')
-    os.rename('pk'+str(i[el])+'burninstate.out','CosmoHammer_results/pk'+str(i[el])+'burninstate.out')
+    # os.rename('pk'+str(i[el])+'burninstate.out','CosmoHammer_results/pk'+str(i[el])+'burninstate.out')
     os.rename('pk'+str(i[el])+'burninprob.out','CosmoHammer_results/pk'+str(i[el])+'burninprob.out')
     os.rename('pk'+str(i[el])+'burnin.out','CosmoHammer_results/pk'+str(i[el])+'burnin.out')
     os.rename('pk'+str(i[el])+'.log','CosmoHammer_results/pk'+str(i[el])+'.log')
