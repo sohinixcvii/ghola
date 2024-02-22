@@ -11,11 +11,11 @@ def n_rmse(y_true,y_pred):
 
 #Data paths
 path= 'data/' #path to input and output data directory
-dpk_p=path+'data_sign_silva_total'
+dpk_p=path+'data_sign_silva'
 k_p=path+'k'
 n_p=path+'nbins'
 #params_p=path+'parameters'
-params_p=path+'params_silva'
+params_p=path+'params_mod_silva'
 #General specs
 test_frac=0.1
 val_frac=0.2
