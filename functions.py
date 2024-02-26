@@ -52,9 +52,9 @@ def inv_tr2(y):
     for i in range(len(y)):
         for j in range(c):
             if np.abs(y[i,j])<0.5:
-                data[i,j]=-10*np.abs(y[i,j+c])
+                data[i,j]=-100*np.abs(y[i,j+c])
             else:
-                data[i,j]=10*np.abs(y[i,j+c])
+                data[i,j]=100*np.abs(y[i,j+c])
     return data
 
 def build_model(params_train,pk_train,params_test,pk_test,epochs,
