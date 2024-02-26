@@ -1,4 +1,5 @@
 Model details:
+    Models trained at dpk/1000 scales. dpk_sign and dpk_amp files store at dpk/10 levels while tr() takes it to dpk/1000 level before training.
 
 cross_model_silva.h5: No zeros, standard scaling
 cross_model_silva_total.h5: Contains 0's in original state, log scaling
