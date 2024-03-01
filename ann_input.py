@@ -11,14 +11,14 @@ def n_rmse(y_true,y_pred):
 
 #Data paths
 path= 'data/' #path to input and output data directory
-dpk_p=path+'data_sign_silva'
+dpk_p=path+'data_sign_silva_total'
 k_p=path+'k'
 n_p=path+'nbins'
 #params_p=path+'parameters'
-params_p=path+'params_mod_silva'
+params_p=path+'params_silva'
 #General specs
-test_frac=0.1
-val_frac=0.2
+test_frac=0.2
+val_frac=0.15
 train_epochs=30
 target='loss'
 # target=keras_tuner.Objective('root_mean_squared_error',direction='min') #target of optimization, ['accuracy','loss']
@@ -52,7 +52,7 @@ HP={'num_layers':52,
 'units':72,
 'activation':'elu',
 'dropout rate':0.15792182365059726,
-'dropout':False,
+'dropout':True,
 'lr':2.0235139125441807e-05,
 'loss': 'mse',
 }

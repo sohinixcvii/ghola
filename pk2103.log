@@ -1,0 +1,53 @@
+2024-03-01 13:54:24,491 INFO:Using CosmoHammer 0.6.1
+2024-03-01 13:54:24,491 INFO:Using emcee 3.1.4
+2024-03-01 13:54:24,492 INFO:Sampler: <class 'cosmoHammer.CosmoHammerSampler.CosmoHammerSampler'>
+configuration: 
+  Params: [  2.95 109.95  20.71]
+  Burnin iterations: 0
+  Samples iterations: 1000
+  Walkers ratio: 8
+  Reusing burn in: False
+  init pos generator: SampleBallPositionGenerator
+  stop criteria: IterationStopCriteriaStrategy
+  storage util: SampleFileUtil
+likelihoodComputationChain: 
+Core Modules: 
+  Core_Module
+Likelihood Modules: 
+  Likelihood_Module
+
+2024-03-01 13:54:24,492 INFO:start sampling after burn in
+2024-03-01 13:54:28,270 INFO:Iteration finished:10
+2024-03-01 13:54:31,055 INFO:Iteration finished:20
+2024-03-01 13:54:33,772 INFO:Iteration finished:30
+2024-03-01 13:54:36,596 INFO:Iteration finished:40
+2024-03-01 13:54:39,229 INFO:Iteration finished:50
+2024-03-01 13:54:41,776 INFO:Iteration finished:60
+2024-03-01 13:54:44,293 INFO:Iteration finished:70
+2024-03-01 13:58:57,091 INFO:Iteration finished:80
+2024-03-01 13:59:00,240 INFO:Iteration finished:90
+2024-03-01 13:59:02,876 INFO:Iteration finished:100
+2024-03-01 13:59:05,640 INFO:Iteration finished:110
+2024-03-01 13:59:08,615 INFO:Iteration finished:120
+2024-03-01 13:59:11,178 INFO:Iteration finished:130
+2024-03-01 13:59:13,841 INFO:Iteration finished:140
+2024-03-01 13:59:16,319 INFO:Iteration finished:150
+2024-03-01 13:59:19,235 INFO:Iteration finished:160
+2024-03-01 13:59:21,747 INFO:Iteration finished:170
+2024-03-01 13:59:24,288 INFO:Iteration finished:180
+2024-03-01 13:59:27,079 INFO:Iteration finished:190
+2024-03-01 13:59:29,798 INFO:Iteration finished:200
+2024-03-01 13:59:32,617 INFO:Iteration finished:210
+2024-03-01 13:59:35,372 INFO:Iteration finished:220
+2024-03-01 13:59:37,903 INFO:Iteration finished:230
+2024-03-01 13:59:40,747 INFO:Iteration finished:240
+2024-03-01 13:59:43,473 INFO:Iteration finished:250
+2024-03-01 13:59:46,261 INFO:Iteration finished:260
+2024-03-01 13:59:49,107 INFO:Iteration finished:270
+2024-03-01 13:59:51,819 INFO:Iteration finished:280
+2024-03-01 13:59:54,619 INFO:Iteration finished:290
+2024-03-01 13:59:57,353 INFO:Iteration finished:300
+2024-03-01 14:00:00,279 INFO:Iteration finished:310
+2024-03-01 14:00:03,112 INFO:Iteration finished:320
+2024-03-01 14:00:05,858 INFO:Iteration finished:330
+2024-03-01 14:00:08,663 INFO:Iteration finished:340
