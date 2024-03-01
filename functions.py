@@ -58,15 +58,11 @@ def inv_tr2(y):
     return data
 
 def build_model(params_train,pk_train,params_test,pk_test,epochs,
-        batch,validation,thres_acc,layers,neurons,dropout,dropout_rate,lr,activ,loss,type):
+        batch,validation,thres_acc,layers,neurons,dropout,dropout_rate,lr,activ,loss):
     st_f=time.time()
     opt=tf.keras.optimizers.legacy.Adam(learning_rate=lr) #Optimized for M2 mac
-    if type=='sign':
-        es=EarlyStopping(monitor='accuracy',baseline=None,patience=50,verbose=0,min_delta=0.0001,mode='max',)
-        mc=ModelCheckpoint('sign_bestmodel',monitor='accuracy',save_best_only=True,verbose=0)
-    else:  
-        es=EarlyStopping(monitor='loss',baseline=None,patience=40,verbose=0,min_delta=0.0001,mode='min',)
-        mc=ModelCheckpoint('cross_bestmodel_silva',monitor='loss',save_best_only=True,verbose=0)
+    es=EarlyStopping(monitor='val_loss',baseline=None,patience=40,verbose=0,min_delta=0.0001,mode='min',)
+    mc=ModelCheckpoint('cross_bestmodel_silva.h5',monitor='val_loss',save_best_only=True,verbose=0)
     model.add(dense(3,input_dim=3,activation='linear'))
     #model.add(dense(28,activation='elu'))
     for i in range(layers):
@@ -75,27 +71,71 @@ def build_model(params_train,pk_train,params_test,pk_test,epochs,
         model.add(ks.layers.Dropout(rate=dropout_rate))
     model.add(dense(len(pk_test[0]),activation='linear'))
     
-    if type=='sign':
-        model.compile(loss=loss,optimizer=opt,metrics='accuracy')
-        history=model.fit(params_train,pk_train,validation_split=validation,epochs=epochs,verbose=2,callbacks=[es,mc],batch_size=batch, shuffle=True)
-        np.save("sign_history",history.history)
-        ks.models.save_model(model,'sign_model.h5')
-    else:
-        model.compile(loss=loss,optimizer=opt,metrics=target_mod)
-        history=model.fit(params_train,pk_train,validation_split=validation,epochs=epochs,verbose=2,callbacks=[es,mc],batch_size=batch, shuffle=True)
-        np.save("cross_history_silva",history.history)
-        ks.models.save_model(model,'cross_model_silva.h5')
+    model.compile(loss=loss,optimizer=opt,metrics=['mean_squared_error',target_mod])
+    history=model.fit(params_train,pk_train,validation_split=validation,epochs=epochs,verbose=2,callbacks=[es,mc],batch_size=batch, shuffle=True)
+    np.save("cross_history_silva",history.history)
+    ks.models.save_model(model,'cross_model_silva.h5')
     # lm=ks.models.load_model('k0_model.h5')
     train_acc=model.evaluate(params_train,pk_train,verbose=0)
     test_acc=model.evaluate(params_test,pk_test,verbose=0)
-    print("Training Accuracy is: ",train_acc[1]*100,"\n Testing accuracy is: ", test_acc[1]*100)
-    print("Training loss is: ",train_acc[0]*100,"\n Testing loss is: ",test_acc[0]*100)
+    print("Training Accuracy is: ",train_acc[1]*100,"\nTesting accuracy is: ", test_acc[1]*100)
+    print("Training loss is: ",train_acc[0]*100,"\nTesting loss is: ",test_acc[0]*100)
     tt_f=time.time()-st_f
     print("Training time: ",time.strftime("%H-%M-%S",time.gmtime(tt_f)))
     # make class predictions with the model
     predictions = model.predict(params_test)
 
     return predictions
+
+def build_model_GPT(params_train, pk_train, params_test, pk_test, epochs,
+                batch, validation, thres_acc, layers, neurons, dropout, dropout_rate, lr, activ, loss):
+    st_f = time.time()
+    opt = tf.keras.optimizers.Adam(learning_rate=lr)  # Optimized for M2 mac
+
+    # EarlyStopping monitors the validation loss by default, but you can set it to monitor 'val_loss' explicitly
+    es = EarlyStopping(monitor='val_loss', patience=40, verbose=0, min_delta=0.0001, mode='min')
+
+    # Adjust the file path and add file extension '.h5' for ModelCheckpoint
+    mc = ModelCheckpoint('cross_bestmodel_silva.h5', monitor='val_loss', save_best_only=True, verbose=0)
+
+    # Initialize the model
+    model.add(dense(neurons, input_dim=params_train.shape[1], activation='linear'))  # Adjusted for dynamic input shape
+
+    # Add hidden layers
+    for i in range(layers):
+        model.add(dense(neurons, activation=activ))
+        if dropout:
+            model.add(ks.layers.Dropout(rate=dropout_rate))
+
+    # Output layer
+    model.add(dense(pk_train.shape[1], activation='linear'))  # Adjusted for dynamic output shape
+
+    model.compile(loss=loss, optimizer=opt, metrics=['val_loss','loss',target_mod])  # Ensure metrics is a list
+
+    history = model.fit(params_train, pk_train, validation_split=validation, epochs=epochs,
+                        batch_size=batch, shuffle=True, callbacks=[es, mc], verbose=1)
+
+    np.save("cross_history_silva.npy", history.history)  # Use .npy extension for saving numpy arrays
+
+    # Save the entire model to a file
+    model.save('cross_model_silva.h5')
+
+    # Evaluate the model
+    train_loss, train_acc = model.evaluate(params_train, pk_train, verbose=0)
+    test_loss, test_acc = model.evaluate(params_test, pk_test, verbose=0)
+
+    print(f"Training Accuracy: {train_acc*100}%\nTesting Accuracy: {test_acc*100}%")
+    print(f"Training Loss: {train_loss*100}\nTesting Loss: {test_loss*100}")
+
+    tt_f = time.time() - st_f
+    print("Training time: ", time.strftime("%H:%M:%S", time.gmtime(tt_f)))
+
+    # Predictions
+    predictions = model.predict(params_test)
+
+    return predictions
+
+# Ensure you define or import all variables and functions (like 'target_mod') used in this function before calling it.
 
 def history_plot(history):
     plt.style.use('classic')

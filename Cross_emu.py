@@ -16,7 +16,7 @@ from ann_input import *
 import pandas as pd
 from datetime import datetime
 import time 
-
+from tqdm import tqdm
 st=time.time()
 print(datetime.now())
 
@@ -39,20 +39,21 @@ dpk=np.loadtxt(dpk_p)
 print("Before transform: ", dpk[0])
 dpk=tr(dpk)
 print("After transform: ",dpk[0])
-params_train,params_test,pk_train,pk_test = sm.train_test_split(params,dpk, test_size=0.1,shuffle=True)
+params_train,params_test,pk_train,pk_test = sm.train_test_split(params,dpk, test_size=test_frac,shuffle=True)
 
 
 print("Test print: \n dpk test: ",pk_test[0],"\n dpk train: ",pk_train[0])
 print("Test print: \n params train: ",params_train[0],"\n params test: ",params_test[0])
 
-#building and training the model
+# building and training the model
 pred=build_model(params_train,pk_train,params_test,pk_test,epochs,batch,val_frac,thres_acc,HP['num_layers'],HP['units'],HP['dropout'],
-                       HP['dropout rate'],HP['lr'],HP['activation'],HP['loss'],'amp')
+                       HP['dropout rate'],HP['lr'],HP['activation'],HP['loss'])
 
 print("Test dpk: ",pk_test[0])
 print("Prediction: ",pred[0])
-pred_tr=inv_tr(pred)
-pk_test_tr=inv_tr(pk_test)
+pred_tr=inv_tr2(pred)
+pk_test_tr=inv_tr2(pk_test)
+pk_train_tr=inv_tr2(pk_train)
 print("Test pk [0] after inverse transform: ", pk_test_tr[0])
 print("Prediction (after inverse transform): ")
 print(pred_tr[0])
@@ -60,8 +61,15 @@ print(pred_tr[0])
 with open('data/pk_test_silva','w+') as f:
     np.savetxt(f,pk_test_tr)
 
-with open("data/predictions_silva","w+") as f:
-    np.savetxt(f,pred_tr)
+with open('data/pk_train_silva','w+') as f:
+    np.savetxt(f,pk_train_tr)
+
+with open('data/params_test_silva','w+') as f:
+    np.savetxt(f,params_test)
+
+with open('data/params_train_silva','w+') as f:
+    np.savetxt(f,params_train)
+
 
 err_s=0
 c=int(len(pred[0])/2)
@@ -74,8 +82,28 @@ err_s=err_s/(len(pred_tr)*(len(pred_tr[0])/2))
 print("Percentage of signs predicted correctly: ",err_s*100)
 
 #getting r2 score and nrmse for this model
-r2(pk_test_tr[:,5:],pred_tr[:,5:])
-nrmse(pk_test_tr[:,5:],pred_tr[:,5:])
+print("Test space metrics: ")
+r2(inv_tr2(pk_test),inv_tr2(pred))
+nrmse(inv_tr2(pk_test),inv_tr2(pred))
 
-tt=time.time()-st
-print("Time taken: ",time.strftime("%H-%M-%S",time.gmtime(tt)))
+m=ks.models.load_model('cross_model_silva.h5')
+
+print("Predicting on training params: ")
+pred=[]
+for par in tqdm(params_train):
+    par=par.reshape(1,-1)
+    model_th=m.predict(par,verbose=0).reshape([1, 10])
+    pred.append(inv_tr2(model_th))
+pred=np.array(pred)
+print(np.shape(pred))
+print("Train space metrics: ")
+r2(inv_tr2(pk_train),pred[:,0,:])
+nrmse(inv_tr2(pk_train),pred[:,0,:])
+
+tot_pred=np.append(pred[:,0,:],pred_tr)
+tot_pk=np.append(pk_train_tr,pk_test_tr)
+print("Total space metrics: ")
+r2(tot_pk,tot_pred)
+nrmse(tot_pk,tot_pred)
+
+# print("Time taken: ",time.strftime("%H-%M-%S",time.gmtime(tt)))
