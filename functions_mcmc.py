@@ -100,7 +100,7 @@ class Core_Module(object):
         params = np.reshape(params, (1, len(par.keys)))
 
         pred=model.predict(params, verbose=0).reshape([1,10])
-        pred=inv_tr2(pred)
+        pred=10*inv_tr2(pred)
 
         model_th=np.array(pred)
         model_th=model_th.reshape([1,5])
