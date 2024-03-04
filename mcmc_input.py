@@ -14,8 +14,8 @@ params_test=np.loadtxt('data/params_silva')
 params_test[:,0]=[p*0.0073 for p in params_test[:,0]]
 
 # i=[6589,5716,1050,5782,3844,6853,3089,7190]
-# i=[1536, 2103]
-i=[1381, 4074]
+i=[2103]
+#i=[4074]
 #i=[5745,6127]
 prior_bounds = {
     "mhmin": (0.073, 5.99),  # Min and max values for mhmin
