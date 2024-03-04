@@ -26,7 +26,7 @@ except OSError as error:
     print("Directory exists. Moving on...")
 
 print("Run Config: \nNumber of steps: ",nsteps,"\n Number of walkers: ",nwalkers_cosmo)
-
+print("Priors: ",prior)
 for el in range(len(i)):
     print("Index: ",i[el])
     print("True Parameters: ",params_test[i[el]])

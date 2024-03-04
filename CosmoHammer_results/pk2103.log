@@ -1,0 +1,121 @@
+2024-03-04 11:20:40,983 INFO:Using CosmoHammer 0.6.1
+2024-03-04 11:20:40,983 INFO:Using emcee 3.1.4
+2024-03-04 11:20:41,000 INFO:Sampler: <class 'cosmoHammer.CosmoHammerSampler.CosmoHammerSampler'>
+configuration: 
+  Params: [  2.95 109.95  20.71]
+  Burnin iterations: 0
+  Samples iterations: 1000
+  Walkers ratio: 8
+  Reusing burn in: False
+  init pos generator: SampleBallPositionGenerator
+  stop criteria: IterationStopCriteriaStrategy
+  storage util: SampleFileUtil
+likelihoodComputationChain: 
+Core Modules: 
+  Core_Module
+Likelihood Modules: 
+  Likelihood_Module
+
+2024-03-04 11:20:41,000 INFO:start sampling after burn in
+2024-03-04 11:20:44,730 INFO:Iteration finished:10
+2024-03-04 11:20:47,868 INFO:Iteration finished:20
+2024-03-04 11:20:50,948 INFO:Iteration finished:30
+2024-03-04 11:20:53,893 INFO:Iteration finished:40
+2024-03-04 11:20:56,676 INFO:Iteration finished:50
+2024-03-04 11:20:59,235 INFO:Iteration finished:60
+2024-03-04 11:21:01,775 INFO:Iteration finished:70
+2024-03-04 11:21:04,229 INFO:Iteration finished:80
+2024-03-04 11:21:06,653 INFO:Iteration finished:90
+2024-03-04 11:21:09,277 INFO:Iteration finished:100
+2024-03-04 11:21:11,772 INFO:Iteration finished:110
+2024-03-04 11:21:14,062 INFO:Iteration finished:120
+2024-03-04 11:21:16,875 INFO:Iteration finished:130
+2024-03-04 11:21:19,360 INFO:Iteration finished:140
+2024-03-04 11:21:21,989 INFO:Iteration finished:150
+2024-03-04 11:21:24,470 INFO:Iteration finished:160
+2024-03-04 11:21:26,831 INFO:Iteration finished:170
+2024-03-04 11:21:29,070 INFO:Iteration finished:180
+2024-03-04 11:21:31,436 INFO:Iteration finished:190
+2024-03-04 11:21:33,956 INFO:Iteration finished:200
+2024-03-04 11:21:36,419 INFO:Iteration finished:210
+2024-03-04 11:21:38,839 INFO:Iteration finished:220
+2024-03-04 11:21:41,338 INFO:Iteration finished:230
+2024-03-04 11:21:43,718 INFO:Iteration finished:240
+2024-03-04 11:21:46,178 INFO:Iteration finished:250
+2024-03-04 11:21:48,640 INFO:Iteration finished:260
+2024-03-04 11:21:51,309 INFO:Iteration finished:270
+2024-03-04 11:21:53,818 INFO:Iteration finished:280
+2024-03-04 11:21:56,273 INFO:Iteration finished:290
+2024-03-04 11:21:58,802 INFO:Iteration finished:300
+2024-03-04 11:22:01,404 INFO:Iteration finished:310
+2024-03-04 11:22:04,044 INFO:Iteration finished:320
+2024-03-04 11:22:06,364 INFO:Iteration finished:330
+2024-03-04 11:22:08,980 INFO:Iteration finished:340
+2024-03-04 11:22:11,507 INFO:Iteration finished:350
+2024-03-04 11:22:13,786 INFO:Iteration finished:360
+2024-03-04 11:22:16,162 INFO:Iteration finished:370
+2024-03-04 11:22:18,432 INFO:Iteration finished:380
+2024-03-04 11:22:20,842 INFO:Iteration finished:390
+2024-03-04 11:22:23,150 INFO:Iteration finished:400
+2024-03-04 11:22:25,643 INFO:Iteration finished:410
+2024-03-04 11:22:28,186 INFO:Iteration finished:420
+2024-03-04 11:22:30,672 INFO:Iteration finished:430
+2024-03-04 11:22:33,049 INFO:Iteration finished:440
+2024-03-04 11:22:35,434 INFO:Iteration finished:450
+2024-03-04 11:22:37,975 INFO:Iteration finished:460
+2024-03-04 11:22:40,447 INFO:Iteration finished:470
+2024-03-04 11:22:42,946 INFO:Iteration finished:480
+2024-03-04 11:22:45,565 INFO:Iteration finished:490
+2024-03-04 11:22:48,064 INFO:Iteration finished:500
+2024-03-04 11:22:50,717 INFO:Iteration finished:510
+2024-03-04 11:22:53,335 INFO:Iteration finished:520
+2024-03-04 11:22:55,888 INFO:Iteration finished:530
+2024-03-04 11:22:58,291 INFO:Iteration finished:540
+2024-03-04 11:23:00,875 INFO:Iteration finished:550
+2024-03-04 11:23:03,407 INFO:Iteration finished:560
+2024-03-04 11:23:05,846 INFO:Iteration finished:570
+2024-03-04 11:23:08,313 INFO:Iteration finished:580
+2024-03-04 11:23:10,796 INFO:Iteration finished:590
+2024-03-04 11:23:13,182 INFO:Iteration finished:600
+2024-03-04 11:23:15,725 INFO:Iteration finished:610
+2024-03-04 11:23:18,463 INFO:Iteration finished:620
+2024-03-04 11:23:21,130 INFO:Iteration finished:630
+2024-03-04 11:23:23,823 INFO:Iteration finished:640
+2024-03-04 11:23:26,247 INFO:Iteration finished:650
+2024-03-04 11:23:28,872 INFO:Iteration finished:660
+2024-03-04 11:23:31,404 INFO:Iteration finished:670
+2024-03-04 11:23:33,910 INFO:Iteration finished:680
+2024-03-04 11:23:36,540 INFO:Iteration finished:690
+2024-03-04 11:23:39,293 INFO:Iteration finished:700
+2024-03-04 11:23:42,082 INFO:Iteration finished:710
+2024-03-04 11:23:44,927 INFO:Iteration finished:720
+2024-03-04 11:23:47,501 INFO:Iteration finished:730
+2024-03-04 11:23:50,179 INFO:Iteration finished:740
+2024-03-04 11:23:52,822 INFO:Iteration finished:750
+2024-03-04 11:23:55,388 INFO:Iteration finished:760
+2024-03-04 11:23:58,164 INFO:Iteration finished:770
+2024-03-04 11:24:00,600 INFO:Iteration finished:780
+2024-03-04 11:24:03,006 INFO:Iteration finished:790
+2024-03-04 11:24:05,601 INFO:Iteration finished:800
+2024-03-04 11:24:08,386 INFO:Iteration finished:810
+2024-03-04 11:24:11,047 INFO:Iteration finished:820
+2024-03-04 11:24:13,662 INFO:Iteration finished:830
+2024-03-04 11:24:16,274 INFO:Iteration finished:840
+2024-03-04 11:24:18,841 INFO:Iteration finished:850
+2024-03-04 11:24:21,514 INFO:Iteration finished:860
+2024-03-04 11:24:24,014 INFO:Iteration finished:870
+2024-03-04 11:24:26,574 INFO:Iteration finished:880
+2024-03-04 11:24:29,335 INFO:Iteration finished:890
+2024-03-04 11:24:31,789 INFO:Iteration finished:900
+2024-03-04 11:24:34,247 INFO:Iteration finished:910
+2024-03-04 11:24:36,683 INFO:Iteration finished:920
+2024-03-04 11:24:39,409 INFO:Iteration finished:930
+2024-03-04 11:24:41,700 INFO:Iteration finished:940
+2024-03-04 11:24:44,401 INFO:Iteration finished:950
+2024-03-04 11:24:46,980 INFO:Iteration finished:960
+2024-03-04 11:24:49,715 INFO:Iteration finished:970
+2024-03-04 11:24:52,271 INFO:Iteration finished:980
+2024-03-04 11:24:54,878 INFO:Iteration finished:990
+2024-03-04 11:24:57,453 INFO:Iteration finished:1000
+2024-03-04 11:24:57,453 INFO:sampling done! Took: 256.453s
+2024-03-04 11:24:57,453 INFO:Mean acceptance fraction:0.2748
