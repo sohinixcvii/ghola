@@ -26,7 +26,7 @@ prior_bounds = {
 # Initializing the sampler
 ndim = 3  # Number of parameters
 nwalkers = 50  # Number of MCMC walkers
-nwalkers_cosmo=8
+nwalkers_cosmo=8    
 nburn = 1000 # Number of burn-in steps
 nsteps = 10000  # Number of steps to run
 # model_names=('cross_model.h5','cross_model_silva.h5','cross_model_silva_v1.h5','cross_model_silva_v2.h5','cross_model_total_silva.h5')
