@@ -14,7 +14,7 @@ params_test=np.loadtxt('data/params_silva')
 params_test[:,0]=[p*0.0073 for p in params_test[:,0]]
 
 # i=[6589,5716,1050,5782,3844,6853,3089,7190]
-i=[2103]
+i=[6853]
 #i=[4074]
 #i=[5745,6127]
 prior_bounds = {
@@ -27,8 +27,8 @@ prior_bounds = {
 ndim = 3  # Number of parameters
 nwalkers = 50  # Number of MCMC walkers
 nwalkers_cosmo=8
-nburn = 1000 # Number of burn-in steps
-nsteps = 10000  # Number of steps to run
+nburn = 2000 # Number of burn-in steps
+nsteps = 20000  # Number of steps to run
 # model_names=('cross_model.h5','cross_model_silva.h5','cross_model_silva_v1.h5','cross_model_silva_v2.h5','cross_model_total_silva.h5')
 mod_names='cross_model_silva.h5' #,'cross_model_silva_v4.h5']
 
