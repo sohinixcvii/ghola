@@ -15,7 +15,7 @@ dpk_p=path+'data_sign_silva_total'
 k_p=path+'k'
 n_p=path+'nbins'
 #params_p=path+'parameters'
-params_p=path+'params_silva'
+params_p=path+'xhi_params'
 #General specs
 test_frac=0.2
 val_frac=0.15

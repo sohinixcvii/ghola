@@ -26,7 +26,7 @@ print(datetime.now())
 
 def build_model(hp):
     model=keras.Sequential()
-    model.add(keras.layers.Dense(3,activation='linear'))
+    model.add(keras.layers.Dense(4,activation='linear')) #input layer
     for i in range(hp.Int("num_layers",layer_range[0],layer_range[1])):
         model.add(
             keras.layers.Dense(
