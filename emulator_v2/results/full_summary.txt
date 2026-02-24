@@ -1,0 +1,34 @@
+
+=================================================================
+  COMPLETE VALIDATION SUMMARY
+=================================================================
+
+--- Point-estimate metrics (test set) ---
+  k-bin    0  MSE=  260.5382  RMSE= 16.1412  MAE=  8.4517  R²=  0.9882  Bias= -2.1082  RelErr=  0.2570
+  k-bin    1  MSE=  498.4863  RMSE= 22.3268  MAE= 12.2783  R²=  0.9900  Bias= -0.8796  RelErr=  0.4244
+  k-bin    2  MSE=  842.6194  RMSE= 29.0279  MAE= 16.6311  R²=  0.9911  Bias=  2.5427  RelErr=  0.4583
+  k-bin    3  MSE= 1156.9984  RMSE= 34.0147  MAE= 15.3764  R²=  0.9881  Bias=  4.2051  RelErr=  0.4715
+  k-bin    4  MSE=  468.9848  RMSE= 21.6561  MAE= 10.8411  R²=  0.9823  Bias=  3.6533  RelErr=  0.5084
+  k-bin  ALL  MSE=  645.5254  RMSE= 25.4072  MAE= 12.7157  R²=  0.9879  Bias=  1.4826  RelErr=  0.4222
+
+--- Uncertainty metrics (MC Dropout) ---
+  NLPD overall : 4.1887
+  NLPD k-bin 0 : 3.8255
+  NLPD k-bin 1 : 4.2557
+  NLPD k-bin 2 : 4.4573
+  NLPD k-bin 3 : 4.5098
+  NLPD k-bin 4 : 3.8951
+
+--- 5-fold cross-validation ---
+  CV-RMSE : 53.0257 ± 14.1078
+  CV-R²   : 0.9439 ± 0.0301
+  LOO-LPP : -5.2770
+
+--- Training-size stability ---
+   20% data: RMSE=88.8675  R²=0.8540
+   40% data: RMSE=78.6869  R²=0.8794
+   60% data: RMSE=58.8779  R²=0.9349
+   80% data: RMSE=61.3660  R²=0.9273
+  100% data: RMSE=43.9327  R²=0.9622
+
+Total runtime: 00:02:47

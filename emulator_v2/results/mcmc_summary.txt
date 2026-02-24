@@ -1,0 +1,42 @@
+MCMC Summary
+==================================================
+
+Case 0  truth=[  5.536 181.05    8.04 ]
+  Median recovered: [  4.803 169.58    8.022]
+  Bias            : [ -0.733 -11.47   -0.018]
+  τ (autocorr)    : [48.7 42.9 37.6]
+  ESS             : [590.9 671.1 766.7]
+  In 68% CI       : [ True  True  True]
+  In 95% CI       : [ True  True  True]
+
+Case 1  truth=[  4.626 200.     17.26 ]
+  Median recovered: [  2.891 177.555  14.831]
+  Bias            : [ -1.735 -22.445  -2.429]
+  τ (autocorr)    : [66.7 61.1 63.4]
+  ESS             : [431.9 471.  454.5]
+  In 68% CI       : [False False False]
+  In 95% CI       : [ True False  True]
+
+Case 2  truth=[ 5.84 20.   24.18]
+  Median recovered: [ 5.136 17.717 23.517]
+  Bias            : [-0.704 -2.283 -0.663]
+  τ (autocorr)    : [57.2 56.5 53.5]
+  ESS             : [503.7 509.4 538.1]
+  In 68% CI       : [False  True  True]
+  In 95% CI       : [ True  True  True]
+
+Case 3  truth=[  0.984 152.63   12.65 ]
+  Median recovered: [  0.206 140.851  24.637]
+  Bias            : [ -0.778 -11.779  11.987]
+  τ (autocorr)    : [56.6 58.2 63.1]
+  ESS             : [509.1 495.  456.4]
+  In 68% CI       : [False False False]
+  In 95% CI       : [False  True  True]
+
+Case 4  truth=[ 1.894 20.    12.65 ]
+  Median recovered: [ 2.411 22.191 24.368]
+  Bias            : [ 0.517  2.191 11.718]
+  τ (autocorr)    : [54.5 46.2 59.6]
+  ESS             : [528.2 623.9 483.5]
+  In 68% CI       : [ True  True  True]
+  In 95% CI       : [ True  True  True]
