@@ -335,14 +335,14 @@ def make_predictor(model_path: str = "cross_model_v2_best.h5",
                    param_std_path:  str = "param_scaler_std.npy"):
     """Return a function  params → dpk  usable in MCMC likelihoods.
 
-    Parameters are expected in physical units:
-        params[0] = Mhmin  (10^10 M_sun/h, BEFORE *0.0073)
-        params[1] = Nion
-        params[2] = Rmfp   (Mpc)
+    All parameters must be supplied in physical units:
+        params[0] = Mhmin  in  [0.073, 5.99]  (10^10 M_sun/h)
+        params[1] = Nion   in  [10, 200]
+        params[2] = Rmfp   in  [1.12, 40.32]  (Mpc)
 
     Returns
     -------
-    predict(params_phys) → dpk  (shape (5,) or (N,5))
+    predict(params_phys) → dpk  (shape (N, 5))
     """
     loaded_model  = keras.models.load_model(model_path)
     asn_scale     = np.load(scale_path)
@@ -350,10 +350,9 @@ def make_predictor(model_path: str = "cross_model_v2_best.h5",
     param_std     = np.load(param_std_path)
 
     def predict(params_phys: np.ndarray) -> np.ndarray:
-        params_phys = np.atleast_2d(params_phys).copy()
-        params_phys[:, 0] *= 0.0073           # unit conversion
-        params_std = (params_phys - param_mean) / param_std
-        y_t = loaded_model.predict(params_std, verbose=0)
+        p = np.atleast_2d(params_phys).astype(float)
+        p_std = (p - param_mean) / param_std
+        y_t = loaded_model.predict(p_std, verbose=0)
         return np.sinh(y_t) * asn_scale       # inverse arcsinh
 
     return predict

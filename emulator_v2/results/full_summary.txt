@@ -4,19 +4,19 @@
 =================================================================
 
 --- Point-estimate metrics (test set) ---
-  k-bin    0  MSE=   85.5727  RMSE=  9.2506  MAE=  5.5958  R²=  0.9961  Bias= -2.0396  RelErr=  0.1842
-  k-bin    1  MSE=  227.6904  RMSE= 15.0894  MAE=  8.1953  R²=  0.9954  Bias= -1.8280  RelErr=  0.2042
-  k-bin    2  MSE=  358.6685  RMSE= 18.9385  MAE= 10.9539  R²=  0.9962  Bias= -0.1388  RelErr=  0.2943
-  k-bin    3  MSE=  393.7682  RMSE= 19.8436  MAE= 11.2965  R²=  0.9959  Bias=  4.4673  RelErr=  0.3906
-  k-bin    4  MSE=  193.2570  RMSE= 13.9017  MAE=  7.1555  R²=  0.9927  Bias=  2.2806  RelErr=  0.3533
-  k-bin  ALL  MSE=  251.7913  RMSE= 15.8679  MAE=  8.6394  R²=  0.9953  Bias=  0.5483  RelErr=  0.2837
+  k-bin    0  MSE=   83.1969  RMSE=  9.1212  MAE=  5.0898  R²=  0.9962  Bias= -1.3410  RelErr=  0.1893
+  k-bin    1  MSE=  240.6560  RMSE= 15.5131  MAE=  7.8710  R²=  0.9952  Bias= -2.5551  RelErr=  0.2924
+  k-bin    2  MSE=  367.8998  RMSE= 19.1807  MAE= 10.7064  R²=  0.9961  Bias=  1.4143  RelErr=  0.2275
+  k-bin    3  MSE=  466.1302  RMSE= 21.5900  MAE= 10.3016  R²=  0.9952  Bias=  2.1287  RelErr=  0.3893
+  k-bin    4  MSE=  196.7671  RMSE= 14.0274  MAE=  6.5837  R²=  0.9926  Bias= -0.5126  RelErr=  0.3673
+  k-bin  ALL  MSE=  270.9300  RMSE= 16.4600  MAE=  8.1105  R²=  0.9951  Bias= -0.1732  RelErr=  0.2916
 
 --- Uncertainty metrics (MC Dropout) ---
-  NLPD overall : 3.8727
-  NLPD k-bin 0 : 3.5022
-  NLPD k-bin 1 : 3.9457
-  NLPD k-bin 2 : 4.1036
-  NLPD k-bin 3 : 4.2524
-  NLPD k-bin 4 : 3.5596
+  NLPD overall : 3.8788
+  NLPD k-bin 0 : 3.4634
+  NLPD k-bin 1 : 3.9211
+  NLPD k-bin 2 : 4.1223
+  NLPD k-bin 3 : 4.3139
+  NLPD k-bin 4 : 3.5734
 
-Total runtime: 00:02:43
+Total runtime: 00:00:10
