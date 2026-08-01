@@ -372,13 +372,12 @@ _predict = make_predictor(
 )
 
 def model_prediction(params_physical):
-    """params_physical = [Mhmin (raw units), Nion, Rmfp]"""
+    """params_physical = [Mhmin (10^10 M_sun/h), Nion, Rmfp (Mpc)] — all physical units."""
     return _predict(np.atleast_2d(params_physical))[0]
 ```
 
 The `make_predictor` function handles:
-- Unit conversion (`Mhmin × 0.0073`)
-- Input standardisation
+- Input standardisation (all parameters in physical units)
 - arcsinh inverse transform
 - Returns `dpk` in physical units (Δ²)
 
@@ -491,7 +490,7 @@ dpk_pred = np.hstack([
 |------|-------------|-----|-------|
 | `cross_model_silva.h5` | 52 × Dense(72) sign+amp | 0.969 | v1 production |
 | `cross_bestmodel_silva.h5` | Same, best checkpoint | 0.969 | v1 best val_loss |
-| `emulator_v2/cross_model_v2_best.h5` | 6 ResBlock(64) arcsinh | TBD after training | v2 |
+| `emulator_v2/cross_model_v2_best.h5` | 6 ResBlock(64) arcsinh | 0.9953 | v2 (465 epochs) |
 
 ### Data files
 

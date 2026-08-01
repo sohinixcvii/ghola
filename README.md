@@ -36,8 +36,11 @@ Cross_Emu/
 │
 ├── emulator_v2/                 # ← improved emulator (this work)
 │   ├── train_v2.py              # standalone training + evaluation script
+│   ├── validate_and_mcmc.py     # comprehensive validation + MCMC diagnostics
+│   ├── compute_paper_values.py  # generate paper tables and figures
 │   ├── Cross_emu_v2.ipynb       # interactive analysis notebook
-│   └── figures/                 # generated plots
+│   ├── figures/                 # generated plots (PDF)
+│   └── results/                 # validation metrics, MCMC chains, text summaries
 │
 ├── Cross_emu_revisit.ipynb      # original analysis notebook (v1)
 ├── functions.py                 # v1 model builder + utilities
@@ -122,7 +125,10 @@ predict = make_predictor(
     param_std_path  = 'emulator_v2/param_scaler_std.npy',
 )
 
-# params in physical units: [Mhmin (10^10 M☉/h), Nion, Rmfp (Mpc)]
+# All params in physical units:
+#   Mhmin in [0.073, 5.99]  (10^10 M☉/h)
+#   Nion  in [10, 200]
+#   Rmfp  in [1.12, 40.32]  (Mpc)
 dpk_pred = predict([[2.95, 110.0, 20.7]])   # shape (1, 5)
 ```
 
@@ -205,25 +211,33 @@ ESS = (nsteps - nburn) * nwalkers / tau         # effective sample size
 ```
 A well-sampled chain requires ESS > 100 per parameter. The emcee warning "chain shorter than 50×τ" indicates more steps are needed for reliable τ estimates; use `--skip-stability --skip-cv` to run MCMC with more steps by editing `MCMC_NSTEPS` at the top of `validate_and_mcmc.py`.
 
-### Current results (200-epoch model)
+### Current results (465 epochs, early stopping at 385)
 
 ```
-Overall R² = 0.9879   NRMSE = 0.0158
+Overall R² = 0.9953   NRMSE = 0.0102
 
 Per k-bin:
-  k=0.136  R²=0.9882  RMSE=16.1  MAE=8.5   Bias=-2.1
-  k=0.244  R²=0.9900  RMSE=22.3  MAE=12.3  Bias=-0.9
-  k=0.437  R²=0.9911  RMSE=29.0  MAE=16.6  Bias=+2.5
-  k=0.781  R²=0.9881  RMSE=34.0  MAE=15.4  Bias=+4.2
-  k=1.396  R²=0.9823  RMSE=21.7  MAE=10.8  Bias=+3.7
+  k=0.136  R²=0.9961  RMSE= 9.25  MAE= 5.60  Bias=-2.04
+  k=0.244  R²=0.9954  RMSE=15.09  MAE= 8.20  Bias=-1.83
+  k=0.437  R²=0.9962  RMSE=18.94  MAE=10.95  Bias=-0.14
+  k=0.781  R²=0.9959  RMSE=19.84  MAE=11.30  Bias=+4.47
+  k=1.396  R²=0.9927  RMSE=13.90  MAE= 7.16  Bias=+2.28
 
-NLPD overall = 4.19  (lower after full training)
+Acc@5% / Acc@10% per k-bin:
+  k=0.136  74.6% / 85.6%
+  k=0.244  73.1% / 83.2%
+  k=0.437  66.2% / 81.0%
+  k=0.781  55.7% / 69.4%
+  k=1.396  41.2% / 56.6%
+  Overall  62.5% / 75.4%
+
+NLPD overall = 3.87
 5-fold CV-R² = 0.944 ± 0.030  LOO-LPP ≈ −5.28
 
 MCMC (5 test cases, 24 walkers × 3000 steps):
-  ESS:  430–770 per parameter
-  τ  :  38–67 steps
-  Posterior coverage: 2/5 cases in 68% CI, 3/5 in 95% CI (all 3 params)
+  ESS:  267–739 per parameter
+  τ  :  39–108 steps
+  Posterior coverage: 9/15 params in 68% CI, 13/15 in 95% CI
 ```
 
 ---
