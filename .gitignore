@@ -1,0 +1,85 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# MCMC run outputs (log/chain files)
+*.log
+pk*.out
+pk*burnin.out
+pk*burninprob.out
+pk*prob.out
+CosmoHammer_results/
+MCMC_outputs_old/
+MSE_likelihood/
+RMSE_likelihood/
+MCMC_plots/
+
+# Keras Tuner HPO artifacts
+untitled_project/
+
+# Old/versioned model files (keep only canonical best in emulator_v2/)
+cross_bestmodel/
+cross_bestmodel_silva/
+cross_bestmodel_silva.h5
+cross_model_ma2018.h5
+cross_model_silva*.h5
+cross_model_total_silva.h5
+cross_history*.npy
+
+# Root-level v2 working copies (canonical versions live in emulator_v2/)
+/arcsinh_scale.npy
+/compute_paper_values.py
+/Cross_emu_v2.ipynb
+/cross_model_v2.h5
+/cross_model_v2_best.h5
+/history_v2.npy
+/param_scaler_mean.npy
+/param_scaler_std.npy
+/train_v2.py
+/validate_and_mcmc.py
+
+# Generated prediction outputs (root-level)
+predictions_silva
+predictions_silva_v1
+predictions_silva_v3
+predictions_silva_v4
+predictions_silva_v5
+
+# Generated plots (root-level)
+comparison_subplots*.png
+comparison_subplots_silva.pdf
+
+# Old/exploratory notebooks (large with embedded outputs)
+Cross_emu_revisit.ipynb
+MCMC_plots.ipynb
+
+# Miscellaneous artifacts
+emcee_test.npy
+git_log
+HPO_log
+model_details
+tuner_res_silva
+tuner_res_silva_HB
+pk6589burnin.out
+pk6589burninprob.out
