@@ -10,13 +10,13 @@ Fast neural-network surrogate for the 21 cm × galaxy cross-power spectrum durin
 # 1. Activate the conda environment
 conda activate cii_emu
 
-# 2. (optional) explore the original model
-jupyter notebook Cross_emu_revisit.ipynb
-
-# 3. Train the improved v2 emulator
+# 2. Train the v2 emulator
 cd emulator_v2
 python train_v2.py
 # → saves cross_model_v2_best.h5, arcsinh_scale.npy, param_scaler_*.npy
+
+# 3. Run comprehensive validation and MCMC diagnostics
+python validate_and_mcmc.py
 
 # 4. Interactive analysis
 jupyter notebook Cross_emu_v2.ipynb
@@ -32,24 +32,24 @@ Cross_Emu/
 │   ├── params_silva             # (7204 × 3) parameter sets
 │   ├── data_amp_total_silva     # (7204 × 5) cross-power amplitudes / 10
 │   ├── k                        # 5 wavenumber bin centres  [Mpc⁻¹]
-│   └── nbins                    # number of Fourier modes per bin
+│   ├── nbins                    # number of Fourier modes per bin
+│   └── xhi_params               # neutral fraction per simulation
 │
-├── emulator_v2/                 # ← improved emulator (this work)
+├── emulator_v2/                 # v2 emulator (production)
 │   ├── train_v2.py              # standalone training + evaluation script
 │   ├── validate_and_mcmc.py     # comprehensive validation + MCMC diagnostics
 │   ├── compute_paper_values.py  # generate paper tables and figures
 │   ├── Cross_emu_v2.ipynb       # interactive analysis notebook
+│   ├── cross_model_v2_best.h5   # trained model (best validation checkpoint)
+│   ├── cross_model_v2.h5        # trained model (final epoch)
+│   ├── arcsinh_scale.npy        # per-k-bin output scale factors
+│   ├── param_scaler_mean.npy    # input standardisation mean
+│   ├── param_scaler_std.npy     # input standardisation std
+│   ├── history_v2.npy           # training history
 │   ├── figures/                 # generated plots (PDF)
 │   └── results/                 # validation metrics, MCMC chains, text summaries
 │
-├── Cross_emu_revisit.ipynb      # original analysis notebook (v1)
-├── functions.py                 # v1 model builder + utilities
-├── ann_input.py                 # v1 hyperparameter config
-├── functions_mcmc.py            # CosmoHammer likelihood module
-├── mcmc_input.py                # MCMC bounds and starting points
-├── Cross_emu.py                 # v1 training script
-├── Hyperparameter_tuning_amp.py # HyperBand/Bayesian HPO
-├── MCMC.py / MCMC_emcee*.py     # sampling scripts
+├── README.md                    # this file
 └── MANUAL.md                    # full technical documentation
 ```
 
@@ -61,32 +61,20 @@ Cross_Emu/
 |---------|---------|
 | tensorflow-macos | 2.13 |
 | keras | 2.13 |
-| keras-tuner | 1.4.8 |
 | numpy | ≥1.24 |
 | scipy | ≥1.10 |
 | scikit-learn | ≥1.7 |
 | matplotlib | ≥3.7 |
+| emcee | ≥3.1 |
 
 All dependencies are installed in the `cii_emu` conda environment.
-
----
-
-## v1 → v2: key improvements
-
-| | v1 | v2 |
-|---|---|---|
-| Output encoding | 10 neurons: 5 sign-bits + 5 amplitude/100 | 5 neurons: `arcsinh(dpk/σₖ)` |
-| Sign handling | Hard threshold at 0.5 → discontinuity | Continuous through zero |
-| Architecture | 52 × Dense(72, ELU) | 6 Residual blocks × 64 units + BatchNorm |
-| Loss | MSE on encoded outputs | MSE in arcsinh space ≈ fractional-error loss |
-| LR policy | Fixed 2 × 10⁻⁵ | ReduceLROnPlateau from 5 × 10⁻⁴ |
-| Evaluation | Global R², NRMSE | Per-k-bin Acc@5/10/20%, R², NRMSE |
 
 ---
 
 ## Training the v2 emulator
 
 ```bash
+conda activate cii_emu
 cd emulator_v2
 python train_v2.py
 ```
@@ -116,7 +104,9 @@ HP = dict(
 ## Using the emulator in MCMC
 
 ```python
-from emulator_v2.train_v2 import make_predictor
+import sys
+sys.path.insert(0, 'emulator_v2')
+from train_v2 import make_predictor
 
 predict = make_predictor(
     model_path      = 'emulator_v2/cross_model_v2_best.h5',
@@ -242,17 +232,7 @@ MCMC (5 test cases, 24 walkers × 3000 steps):
 
 ---
 
-## Branches
-
-| Branch | Description |
-|--------|-------------|
-| `main` | Production v1 model (cross_model_silva.h5) |
-| `v2-improved-emulator` | arcsinh + residual MLP v2 emulator |
-
----
-
 ## References
 
 - Silva et al. (2013): original cross-power spectrum simulations
-- CosmoHammer documentation: https://cosmo-docs.phys.ethz.ch/cosmoHammer
 - emcee documentation: https://emcee.readthedocs.io

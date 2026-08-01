@@ -84,7 +84,6 @@ Raw parameter values in the dataset encode `Mhmin` as an integer 1–820 (approx
 | `data/k` | (5,) | Wavenumber bin centres [Mpc⁻¹] |
 | `data/nbins` | (5,) | Number of Fourier modes per bin |
 | `data/xhi_params` | (7204, 4+) | Neutral fraction and related quantities per simulation |
-| `data/data_sign_silva_total` | (7204, 10) | Legacy: columns 0–4 = binary sign, 5–9 = `|Δ²|/10` |
 
 ### Statistics
 
@@ -461,36 +460,24 @@ dpk_pred = np.hstack([
 
 ## 12. File reference
 
-### Core files
+### emulator_v2/ scripts
 
 | File | Purpose |
 |------|---------|
-| `emulator_v2/train_v2.py` | v2 training script (standalone, imports nothing from v1) |
-| `emulator_v2/Cross_emu_v2.ipynb` | Interactive analysis, v1 vs v2 comparison |
-| `functions.py` | v1 model builder, `inv_tr`, `inv_tr2`, `par_tr_std_sc` |
-| `ann_input.py` | v1 hyperparameters and Keras metric definitions |
-| `functions_mcmc.py` | CosmoHammer Core + Likelihood modules |
-| `mcmc_input.py` | Prior bounds, MCMC starting positions, walker counts |
-| `Cross_emu.py` | v1 training entry point |
-| `Cross_emu_revisit.ipynb` | v1 analysis and benchmarking |
-| `Hyperparameter_tuning_amp.py` | HyperBand / Bayesian HPO for v1 |
+| `emulator_v2/train_v2.py` | v2 training script (standalone) |
+| `emulator_v2/validate_and_mcmc.py` | Comprehensive validation + MCMC diagnostics |
+| `emulator_v2/compute_paper_values.py` | Generate paper tables and figures |
+| `emulator_v2/Cross_emu_v2.ipynb` | Interactive analysis notebook |
 
-### MCMC files
-
-| File | Purpose |
-|------|---------|
-| `MCMC.py` | CosmoHammer controller |
-| `MCMC_emcee.py` | emcee-based sampling |
-| `MCMC_emcee_raghu.py` | Alternative emcee implementation |
-| `MCMC_plots.ipynb` | Corner plot visualisation |
-
-### Saved models
+### Saved model and scalers
 
 | File | Architecture | R² | Notes |
 |------|-------------|-----|-------|
-| `cross_model_silva.h5` | 52 × Dense(72) sign+amp | 0.969 | v1 production |
-| `cross_bestmodel_silva.h5` | Same, best checkpoint | 0.969 | v1 best val_loss |
-| `emulator_v2/cross_model_v2_best.h5` | 6 ResBlock(64) arcsinh | 0.9953 | v2 (465 epochs) |
+| `emulator_v2/cross_model_v2_best.h5` | 6 ResBlock(64) arcsinh | 0.9953 | best validation checkpoint |
+| `emulator_v2/cross_model_v2.h5` | 6 ResBlock(64) arcsinh | 0.9953 | final epoch model |
+| `emulator_v2/arcsinh_scale.npy` | — | — | per-k-bin output scale factors (shape: 5,) |
+| `emulator_v2/param_scaler_mean.npy` | — | — | StandardScaler mean (shape: 3,) |
+| `emulator_v2/param_scaler_std.npy` | — | — | StandardScaler std (shape: 3,) |
 
 ### Data files
 
@@ -498,11 +485,6 @@ dpk_pred = np.hstack([
 |------|-------|-------|-------|
 | `data/params_silva` | (7204, 3) | raw, raw, Mpc | Mhmin needs ×0.0073 |
 | `data/data_amp_total_silva` | (7204, 5) | Δ²/10 | multiply by 10 to get Δ² |
-| `data/data_sign_silva_total` | (7204, 10) | mixed | legacy v1 encoding |
 | `data/k` | (5,) | Mpc⁻¹ | k-bin centres |
 | `data/nbins` | (5,) | dimensionless | Fourier modes per bin |
 | `data/xhi_params` | (7204, ≥4) | dimensionless | column 3 = neutral fraction x_HI |
-| `data/params_train_silva` | (≤7204, 3) | raw | pre-split training params |
-| `data/params_test_silva` | (≤7204, 3) | raw | pre-split test params |
-| `data/pk_train_silva` | (≤7204, 10) | Δ²/10 | legacy v1 format |
-| `data/pk_test_silva` | (≤7204, 10) | Δ²/10 | legacy v1 format |
