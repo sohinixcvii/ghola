@@ -1,0 +1,252 @@
+% ============================================================
+%  DRAFT subsection: Tier-1 instrumental noise forecast
+%  Intended as Sect. 5.x (after the likelihood set-up) or as Sect. 2.3.
+%  Generated alongside noise_forecast/noise_tier1.py; all numbers are taken
+%  from noise_forecast/noise_tier1.csv and run_log.txt (z = 7.2 fiducial).
+%  New bibliography keys (parsons2012, gong2012, mcquinn2006, munoz2022,
+%  murray2024sense) are in noise_forecast/tier1_refs.bib.
+%  Figures: noise_forecast/figures/fig_tier1_*.pdf -> copy to figures/.
+% ============================================================
+\subsection{Instrumental noise forecast for HERA and EoR-Spec}
+\label{sec:mcmc:noise}
+
+The likelihood of Sect.~\ref{sec:mcmc:setup} uses a flat error of 10 per cent
+of the peak cross-power and no instrumental noise.  Here we replace it with a
+Gaussian error budget for a joint observation by HERA and the EoR-Spec
+instrument on FYST/CCAT-prime, to establish which of the five $k$-bins such a
+measurement could constrain.
+
+\paragraph{Redshift, units and simulation volume.}
+The cross- and auto-power spectra are computed from coeval boxes of the
+$215\,$Mpc (comoving) $N$-body simulation of \citet{murmu2021}, with the
+\CII{} maps at $z=7.2$; we adopt $z=7.2$ throughout and repeat the instrument
+calculation at $z=6$, 7 and 8.  The 21\,cm field is a brightness temperature
+in mK and the \CII{} field a specific intensity in Jy\,sr$^{-1}$, so
+$\dpk$ is in mK\,Jy\,sr$^{-1}$, $\Delta^2_{21}$ in mK$^2$ and
+$\dpkauto$ in (Jy\,sr$^{-1}$)$^2$.  Counting the independent (half-space)
+Fourier modes of a $215\,$Mpc periodic box in logarithmic bins of width
+$\Delta\ln k = 0.580$, with edges $0.094$, $0.167$, $0.299$, $0.534$,
+$0.953$ and $1.702\,{\rm Mpc}^{-1}$, reproduces the stored mode counts
+$N_i$ to better than 0.6 per cent in every bin, and the mode-averaged
+wavenumbers reproduce the stored bin centres.
+
+\paragraph{21\,cm thermal noise.}
+We compute the HERA noise with \textsc{21cmSense} v2
+\citep{pober2014,murray2024sense} for 331 close-packed 14\,m dishes, observing
+6\,h per night for 180 nights (1080\,h) in an 8\,MHz band centred on
+$\nu_{21}/(1+z) = 173.2\,$MHz, with $T_{\rm sys} = 100\,{\rm K} +
+60\,{\rm K}\,(\lambda/1\,{\rm m})^{2.55} = 343\,$K.  The noise power of a
+single $uv$ cell is
+\begin{equation}
+    P_{N,21}(\boldsymbol{u}) = X^2 Y\,\Omega_{\rm eff}\,
+    \frac{T_{\rm sys}^2}{2\,t_{\boldsymbol{u}}},
+    \label{eq:pn21}
+\end{equation}
+where $X^2Y$ converts angle and frequency to comoving volume,
+$\Omega_{\rm eff} = \Omega_p^2/\Omega_{pp}$ is the effective beam area and
+$t_{\boldsymbol{u}}$ is the time accumulated in the cell within one
+beam-crossing LST bin \citep{parsons2012}.  A transverse mode $k_\perp$ of the
+overlap field (below) is assigned the inverse-variance average of
+$P_{N,21}^{-1}$ over all $uv$ cells in the corresponding annulus, with
+unsampled cells treated as infinite noise; this is the baseline-density form
+of \citet{mcquinn2006}.  We adopt the three foreground models of
+\citet{pober2014}: modes are kept if $k_\parallel \geq 0.24\,k_\perp$
+(optimistic, primary-beam wedge), or $k_\parallel \geq 3.21\,k_\perp +
+0.068\,{\rm Mpc}^{-1}$ (horizon wedge plus a $0.1\,h\,{\rm Mpc}^{-1}$ buffer)
+with baselines combined coherently (moderate, our fiducial) or incoherently
+(pessimistic).  HERA samples $0.0057 \le k_\perp \le 0.114\,{\rm Mpc}^{-1}$.
+With the same code and the configuration of \citet{pober2014} (547 dishes,
+$z=9.5$) we recover their detection significances of the fiducial
+21\,cm power spectrum to within 3 per cent.
+
+\paragraph{\CII{} white noise and instrumental window.}
+EoR-Spec is a Fabry--P\'erot imaging spectrometer covering 210--420\,GHz at
+$R\simeq100$ \citep{ccatprime2021,huber2024eorspec}.  At $z=7.2$ the line
+is observed at $231.8\,$GHz.  Interpolating the deep-survey parameters of
+\citet[][table~1]{ccatprime2021} gives a beam of $56''$ and a
+field-of-view-averaged noise-equivalent intensity
+${\rm NEI} = 1.4\times10^{4}\,$Jy\,sr$^{-1}$\,s$^{1/2}$.  The white noise
+power is $P_{N,{\rm CII}} = \sigma_{\rm vox}^2 V_{\rm vox}$
+\citep{gong2012}, which for a survey of area $A$ and duration $t$ whose time
+is shared among $N_{\rm spec} = 42$ spectral elements becomes
+\begin{equation}
+    P_{N,{\rm CII}} = {\rm NEI}^2\,\chi^2\,\frac{{\rm d}\chi}{{\rm d}\nu}\,
+    \delta\nu\,\frac{A\,N_{\rm spec}}{t},
+    \label{eq:pncii}
+\end{equation}
+with $\chi$ the comoving distance and $\delta\nu = \nu/R$.  This expression
+reproduces the white-noise levels tabulated by \citet{ccatprime2021} at
+220--410\,GHz to within 4 per cent.  For the E-CDFS field
+($4\,{\rm deg}^2$, 2000\,h) we obtain
+$P_{N,{\rm CII}} = 3.0\times10^{9}\,$Jy$^2$\,sr$^{-2}$\,Mpc$^3$.
+The finite angular and spectral resolution damp the signal; we absorb this
+into an effective noise $N_{\rm CII,eff} = P_{N,{\rm CII}}/W^2$ with
+\begin{equation}
+    W^2(k_\perp,k_\parallel) =
+    \exp\!\left(-k_\perp^2\sigma_\perp^2\right)\,
+    \exp\!\left(-|k_\parallel|\,\delta r_\parallel\right),
+    \label{eq:window}
+\end{equation}
+where $\sigma_\perp = \chi\,\theta_{\rm FWHM}/\sqrt{8\ln2} = 1.0\,$Mpc and
+$\delta r_\parallel = ({\rm d}\chi/{\rm d}\nu)\,\delta\nu = 27.7\,$Mpc.  The
+line-of-sight factor is the Fourier transform of the Lorentzian transmission
+profile of the spectrometer \citep{ccatprime2021}.  A Gaussian profile of the
+same width gives a smaller suppression for $k_\parallel \lesssim
+0.25\,{\rm Mpc}^{-1}$ and a much larger one at higher $k_\parallel$.
+
+\paragraph{Overlap volume and mode counting.}
+Of the two EoR-Spec deep fields, only E-CDFS (declination $-27.8^\circ$)
+passes within the $7.5^\circ$ primary beam of HERA (latitude $-30.7^\circ$);
+E-COSMOS lies $\approx33^\circ$ from the zenith.  The overlap is therefore
+the $4\,{\rm deg}^2$ E-CDFS field, taken as a $310\times310\,$Mpc$^2$ patch,
+times the comoving depth of the HERA band, $127.7\,$Mpc, which lies inside
+the EoR-Spec band.  This gives $V_{\rm ov} = 1.2\times10^{7}\,{\rm Mpc}^3$,
+1.24 times the simulation volume.  We enumerate the independent modes of
+$V_{\rm ov}$ on its Fourier lattice (fundamental modes
+$2\pi/L_\perp = 0.020$ and $2\pi/L_\parallel = 0.049\,{\rm Mpc}^{-1}$),
+discard modes inside the foreground wedge, outside the $k_\perp$ range of HERA,
+or at $k_\perp = 0$, and assign the remainder to the five spherical bins.
+Fig.~\ref{fig:noise_modes}c compares these counts with the simulation box.
+The wedge removes most low-$k$ modes: in the moderate model only 4 of the 406
+modes in the first bin survive, against 272 in the optimistic model.
+
+\paragraph{Cross-spectrum errors.}
+For each usable mode $m$ the Gaussian variance of the cross-power estimate
+is
+\begin{equation}
+    \sigma_m^2 = \tfrac{1}{2}\Big[(\Delta^{2}_{\times})^2
+    + \big(\Delta^2_{21} + N_{21,m}\big)\big(\dpkauto + N_{{\rm CII},m}\big)\Big],
+    \label{eq:sigx}
+\end{equation}
+with all terms in $\Delta^2$ form (i.e.\ multiplied by $k_m^3/2\pi^2$), and
+the bin error is $\sigma_i^{-2} = \sum_{m\in i}\sigma_m^{-2}$.  For equal
+noise in all modes this reduces to the familiar
+$\sigma_i^2 = [(\Delta^{2}_{\times})^2 + (\Delta^2_{21}+N_{21})(\dpkauto +
+N_{\rm CII,eff})]/(2N_i)$.  We take $\dpk$ from the simulations used as mock
+data in Sect.~\ref{sec:mcmc:recovery} and $\dpkauto$ from the GP emulator of
+Sect.~\ref{sec:emulator:gp}.  The simulation suite does not store
+$\Delta^2_{21}$.  We therefore report the noise-only error
+$\sigma_N$, obtained from equation~(\ref{eq:sigx}) with only the $N_{21,m}N_{{\rm CII},m}$ term retained, and a total error
+that uses a placeholder 21\,cm power spectrum taken from the EOS2021 21cmFAST
+model at the same redshift \citep{munoz2022}.
+
+\begin{table*}
+    \centering
+    \caption{%
+        Noise budget per $k$-bin at $z=7.2$ for the E-CDFS overlap of
+        HERA-331 (1080\,h) and EoR-Spec (2000\,h).  $N_{\rm modes}$ is the
+        number of independent modes that survive the foreground and
+        $k_\perp$ cuts; $N_{21}$ and $N_{\rm CII,eff}$ are harmonic means over
+        those modes, in $\Delta^2$ units.  Pairs are optimistic / moderate.
+        $\sigma_N$ is the noise-only error on $\dpk$ for the three foreground
+        models, in mK\,Jy\,sr$^{-1}$.  For comparison, $|\dpk|$ of the five
+        test cases lies in the range 0.03--930\,mK\,Jy\,sr$^{-1}$.%
+    }
+    \label{tab:noise_budget}
+    \begin{tabular}{cccccccc}
+        \toprule
+        $k$ & $N_{\rm modes}$ & $N_{21}$ & $N_{\rm CII,eff}$ &
+            \multicolumn{3}{c}{$\sigma_N$ (mK\,Jy\,sr$^{-1}$)} \\
+        (Mpc$^{-1}$) & opt / mod & (mK$^2$) & ((Jy\,sr$^{-1}$)$^2$) &
+            optimistic & moderate & pessimistic \\
+        \midrule
+0.136 & 272 / 4 & 11 / 4.3 & $2.1\times10^{6}$ / $3.0\times10^{7}$ & 201 & 4026 & 4638 \\
+0.244 & 384 / 48 & 71 / 24 & $1.8\times10^{8}$ / $1.2\times10^{9}$ & 4274 & $1.2\times10^{4}$ & $1.4\times10^{4}$ \\
+0.437 & 660 / 392 & 381 / 262 & $7.5\times10^{10}$ / $2.0\times10^{11}$ & $1.3\times10^{5}$ & $1.6\times10^{5}$ & $1.9\times10^{5}$ \\
+0.781 & 1224 / 1224 & 2003 / 2003 & $5.8\times10^{14}$ / $5.8\times10^{14}$ & $1.5\times10^{7}$ & $1.5\times10^{7}$ & $1.8\times10^{7}$ \\
+1.396 & 2040 / 2040 & $1.2\times10^{4}$ / $1.2\times10^{4}$ & $1.1\times10^{21}$ / $1.1\times10^{21}$ & $4.0\times10^{10}$ & $4.0\times10^{10}$ & $4.7\times10^{10}$ \\
+        \bottomrule
+    \end{tabular}
+\end{table*}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=\columnwidth]{figures/fig_tier1_errors.pdf}
+    \caption{%
+        Forecast $1\sigma$ errors on $\dpk$ at $z=7.2$ for the E-CDFS overlap of
+        HERA and EoR-Spec.  The solid line is the noise-only error for the
+        moderate foreground model.  The grey band spans the optimistic and
+        pessimistic models.  Dashed lines are the total errors with the
+        placeholder $\Delta^2_{21}$, one per test case; they coincide because
+        the noise terms dominate equation~(\ref{eq:sigx}).  Markers show
+        $|\dpk|$ for the five test cases.%
+    }
+    \label{fig:tier1_errors}
+\end{figure}
+
+\begin{figure*}
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig_tier1_noise_modes.pdf}
+    \caption{%
+        (a)~Per-mode HERA noise $N_{21}$ in the overlap field for the three
+        foreground models, the full-survey HERA thermal error on
+        $\Delta^2_{21}$ (moderate) and the placeholder $\Delta^2_{21}$.
+        (b)~EoR-Spec white noise without and with the instrumental window, and
+        the \CII{} auto-power of the five test cases.  (c)~Independent modes per
+        bin: the stored simulation counts, our lattice count for the
+        $215\,$Mpc box, all modes of $V_{\rm ov}$, and the modes that survive the
+        foreground and $k_\perp$ cuts.%
+    }
+    \label{fig:noise_modes}
+\end{figure*}
+
+\paragraph{Results.}
+Table~\ref{tab:noise_budget} and Fig.~\ref{fig:tier1_errors} give the
+results.  For the moderate model the noise-only error in the first bin is
+$\sigma_N = 4.0\times10^{3}\,$mK\,Jy\,sr$^{-1}$, against
+$|\dpk| \le 320\,$mK\,Jy\,sr$^{-1}$ for the test cases, so the signal-to-noise
+ratio is below 0.08 in every bin and for every case.  The optimistic model
+retains the low-$k_\parallel$ modes, where the spectral window is mild.  It
+lowers $\sigma_N$ in the first bin to $200\,$mK\,Jy\,sr$^{-1}$ and gives
+signal-to-noise ratios of 1.6 (Case~1) and 1.0 (Case~0) from noise alone, or
+1.0 and 0.6 once the placeholder $\Delta^2_{21}$ and the signal terms are
+included.  Above $k \approx 0.3\,{\rm Mpc}^{-1}$ the errors exceed the signal
+by more than two orders of magnitude, rising to $\sim10^{7}$ and
+$\sim10^{10}$ in the last two bins.  These bins are effectively unconstrained
+by this pair of instruments, in all three foreground models.
+
+The steep rise of $N_{\rm CII,eff}$ with $k$ (Fig.~\ref{fig:noise_modes}b)
+identifies the cause.  At $R=100$ one spectral element spans
+$27.7\,$Mpc along the line of sight, so modes with
+$k_\parallel \gtrsim 0.1\,{\rm Mpc}^{-1}$ are strongly suppressed.  The
+21\,cm foreground wedge, however, admits only $k_\parallel \gtrsim
+0.13\,{\rm Mpc}^{-1}$ in the moderate model (the buffer plus the wedge at the
+smallest $k_\perp$ of the overlap field).  The two instruments
+therefore share few well-measured modes.  Without the spectral window the
+moderate first-bin error would fall from $4.0\times10^3$ to $5.2\times10^{2}$,
+and the last bin from $4\times10^{10}$ to $2.7\times10^{4}\,$mK\,Jy\,sr$^{-1}$.
+Even then, the white noise of the \CII{} map, $k^3P_{N,{\rm CII}}/2\pi^2 =
+3.8\times10^{5}\,({\rm Jy\,sr^{-1}})^2$ at $k = 0.136\,{\rm Mpc}^{-1}$,
+exceeds $\dpkauto$ of our models by a factor of $\sim10^{2}$.  The HERA
+noise, by contrast, is comparable to the 21\,cm signal per mode
+($N_{21}\approx4$--$11\,{\rm mK}^2$ in the first bin).  Between $z=6$ and 8
+the first-bin errors change by less than a factor of 1.5 in the moderate
+model and 1.8 in the optimistic model, with the signal held at its $z=7.2$
+values.
+
+These numbers depend on three inputs that are not yet fixed.
+\begin{enumerate}
+    \item The amplitude of the simulated \CII{} signal.  In the noise-dominated
+          regime the signal-to-noise ratio scales linearly with it, and our
+          \CII{} auto-power lies a scale-independent factor of $\sim40$ below
+          the fit quoted by \citet{murmu2021} for the same luminosity model.
+          This normalisation must be confirmed before the forecast is
+          used quantitatively.
+    \item The 21\,cm power spectrum.  The EOS2021 placeholder
+          ($8$--$15\,{\rm mK}^2$) is smaller than the lower bound
+          $(\Delta^{2}_{\times})^2/\dpkauto$ implied by $|r|\le1$ for Cases~0 and~1
+          (up to $56\,{\rm mK}^2$).  Using that bound instead increases the total
+          error by up to a factor of 2.2 in the first bin and by less than
+          10 per cent for $k > 0.3\,{\rm Mpc}^{-1}$.  A consistent
+          $\Delta^2_{21}$ from the same simulations is required.
+    \item The survey overlap.  Only one of the two EoR-Spec deep fields is
+          accessible to HERA.  Errors scale as $A^{-1/2}$ at fixed depth, and
+          as $(t_{\rm HERA}\,t_{\rm CII})^{-1/2}$ when noise dominates.
+\end{enumerate}
+In summary, a realistic noise budget restricts the information in a
+single-redshift HERA$\times$EoR-Spec cross-spectrum to the first one or two
+$k$-bins, and even there only in the optimistic foreground model.  The 10 per
+cent floor of equation~(\ref{eq:sigma_flat}) should therefore be read as an
+emulator-resolution test, not as an achievable measurement precision.
+Repeating the inference of Sect.~\ref{sec:mcmc:recovery} with the errors of
+Table~\ref{tab:noise_budget} is left to a subsequent analysis.

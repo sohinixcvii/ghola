@@ -1,0 +1,81 @@
+21cmSense 2.2.1, numpy 2.2.6
+Sim bins: r = 1.7858 edges = [0.0937 0.1674 0.2989 0.5338 0.9532 1.7023 3.04  ]
+  continuum <k> = [0.1373 0.2452 0.4379 0.7819 1.3964 2.4937]  data/k = [0.136035 0.244056 0.437095 0.781264 1.39591  2.49478 ]
+  lattice   <k> = [0.1361 0.2441 0.4377 0.7817 1.3962 2.4937]
+  implied L (half-space) = [209.9 215.2 214.7 214.9 215.  215.2]
+  lattice N (L=215) = [    302    1853   10538   59816  341274 1943802]  data nbins = [    302    1853   10478   59876  341274 1949358]  ratio = [1.    1.    1.006 0.999 1.    0.997]
+P_x (sim rows) =
+ [[-1.988e+02 -4.479e+02 -6.916e+02  2.191e+02 -2.590e+01]
+ [-3.187e+02 -3.271e+02 -2.900e+00 -4.560e+01  2.730e+01]
+ [ 5.820e+01  3.310e+01 -1.794e+02 -6.868e+02 -4.271e+02]
+ [-5.000e-01  6.000e-01 -2.000e-01 -0.000e+00 -0.000e+00]
+ [-1.090e+01 -1.379e+02 -5.468e+02 -9.325e+02 -4.188e+02]]
+P_CII (GP) =
+ [[  1540.879   5886.556  22883.131  96946.559 399045.759]
+ [  1803.423   6676.419  24985.301 102886.729 416428.884]
+ [  1478.021   5654.176  22240.057  94936.818 393925.879]
+ [  5168.572  15850.45   47480.793 160074.052 557739.067]
+ [  3562.152  11614.774  37524.91  136414.999 502829.241]]
+x_HI of cases = [0.64 0.4  0.94 0.08 0.86]
+P_21 placeholder EOS2021 z=7.2 = [ 7.8  11.42 11.95 11.93 14.84]
+|r|<=1 lower bound on Delta^2_21 = Px^2/PCII =
+ [[2.5650e+01 3.4087e+01 2.0901e+01 4.9500e-01 2.0000e-03]
+ [5.6310e+01 1.6030e+01 0.0000e+00 2.0000e-02 2.0000e-03]
+ [2.2940e+00 1.9400e-01 1.4470e+00 4.9690e+00 4.6300e-01]
+ [0.0000e+00 0.0000e+00 0.0000e+00 0.0000e+00 0.0000e+00]
+ [3.3000e-02 1.6380e+00 7.9690e+00 6.3740e+00 3.4900e-01]]
+EoR-Spec N_white reproduction (full DSS 8 deg^2, 4000 h):
+  nu=220 z=7.64: P_N=2.63e+09 vs table 2.6e+09  ratio 1.013
+  nu=280 z=5.79: P_N=4.85e+09 vs table 4.9e+09  ratio 0.990
+  nu=350 z=4.43: P_N=3.92e+10 vs table 3.9e+10  ratio 1.005
+  nu=410 z=3.64: P_N=1.24e+11 vs table 1.2e+11  ratio 1.034
+
+=== z = 7.2 ===
+  [optimistic ] Nant=331 Tsys=343K FWHM=7.49deg kperp[0.0057,0.114] wedge: kpar >= 0.242 kperp + 0.0000  uv-symmetric=True
+     modes: all=[   406   2261  13000  73981 421371] kperp-ok=[ 306  384  660 1224 2040] +wedge=[ 272  384  660 1224 2040] usable=[ 272  384  660 1224 2040]
+  [moderate   ] Nant=331 Tsys=343K FWHM=7.49deg kperp[0.0057,0.114] wedge: kpar >= 3.211 kperp + 0.0677  uv-symmetric=True
+     modes: all=[   406   2261  13000  73981 421371] kperp-ok=[ 306  384  660 1224 2040] +wedge=[   4   48  392 1224 2040] usable=[   4   48  392 1224 2040]
+  [pessimistic] Nant=331 Tsys=343K FWHM=7.49deg kperp[0.0057,0.114] wedge: kpar >= 3.211 kperp + 0.0677  uv-symmetric=True
+     modes: all=[   406   2261  13000  73981 421371] kperp-ok=[ 306  384  660 1224 2040] +wedge=[   4   48  392 1224 2040] usable=[   4   48  392 1224 2040]
+  EoR-Spec: nu=231.8 GHz NEI=13981 beam=56.0" dnu=2.318 GHz P_N=3.03e+09 Jy^2/sr^2 Mpc^3 flags=['NEI and beam linearly interpolated in nu between table rows']
+  window: sigma_perp=1.024 Mpc, dr_par=27.65 Mpc (lorentzian)
+  overlap: chi=8879.6 A_ov=4.00 deg2 (HERA beam 63.4 deg2, in stripe True) L_perp=310.0 L_par=127.7 (HERA slice 127.7) V_ov=1.23e+07 Mpc^3 (sim box 9.94e+06)
+
+=== z = 6.0 ===
+  [optimistic ] Nant=331 Tsys=262K FWHM=6.39deg kperp[0.0071,0.141] wedge: kpar >= 0.181 kperp + 0.0000  uv-symmetric=True
+     modes: all=[   332   1894  10747  61455 350162] kperp-ok=[ 322  524  756 1404 2464] +wedge=[ 264  524  756 1404 2464] usable=[ 264  524  756 1404 2464]
+  [moderate   ] Nant=331 Tsys=262K FWHM=6.39deg kperp[0.0071,0.141] wedge: kpar >= 2.818 kperp + 0.0677  uv-symmetric=True
+     modes: all=[   332   1894  10747  61455 350162] kperp-ok=[ 322  524  756 1404 2464] +wedge=[   8   56  392 1404 2464] usable=[   8   56  392 1404 2464]
+  [pessimistic] Nant=331 Tsys=262K FWHM=6.39deg kperp[0.0071,0.141] wedge: kpar >= 2.818 kperp + 0.0677  uv-symmetric=True
+     modes: all=[   332   1894  10747  61455 350162] kperp-ok=[ 322  524  756 1404 2464] +wedge=[   8   56  392 1404 2464] usable=[   8   56  392 1404 2464]
+  EoR-Spec: nu=271.5 GHz NEI=17292 beam=49.4" dnu=2.715 GHz P_N=4.51e+09 Jy^2/sr^2 Mpc^3 flags=['NEI and beam linearly interpolated in nu between table rows']
+  window: sigma_perp=0.857 Mpc, dr_par=29.90 Mpc (lorentzian)
+  overlap: chi=8424.5 A_ov=4.00 deg2 (HERA beam 46.2 deg2, in stripe True) L_perp=294.1 L_par=117.9 (HERA slice 117.9) V_ov=1.02e+07 Mpc^3 (sim box 9.94e+06)
+
+=== z = 7.0 ===
+  [optimistic ] Nant=331 Tsys=328K FWHM=7.31deg kperp[0.0059,0.118] wedge: kpar >= 0.231 kperp + 0.0000  uv-symmetric=True
+     modes: all=[   402   2205  12688  71905 409601] kperp-ok=[ 306  364  680 1184 2080] +wedge=[ 272  364  680 1184 2080] usable=[ 272  364  680 1184 2080]
+  [moderate   ] Nant=331 Tsys=328K FWHM=7.31deg kperp[0.0059,0.118] wedge: kpar >= 3.148 kperp + 0.0677  uv-symmetric=True
+     modes: all=[   402   2205  12688  71905 409601] kperp-ok=[ 306  364  680 1184 2080] +wedge=[   4   32  428 1184 2080] usable=[   4   32  428 1184 2080]
+  [pessimistic] Nant=331 Tsys=328K FWHM=7.31deg kperp[0.0059,0.118] wedge: kpar >= 3.148 kperp + 0.0677  uv-symmetric=True
+     modes: all=[   402   2205  12688  71905 409601] kperp-ok=[ 306  364  680 1184 2080] +wedge=[   4   32  428 1184 2080] usable=[   4   32  428 1184 2080]
+  EoR-Spec: nu=237.6 GHz NEI=14464 beam=55.1" dnu=2.376 GHz P_N=3.23e+09 Jy^2/sr^2 Mpc^3 flags=['NEI and beam linearly interpolated in nu between table rows']
+  window: sigma_perp=0.999 Mpc, dr_par=27.99 Mpc (lorentzian)
+  overlap: chi=8810.9 A_ov=4.00 deg2 (HERA beam 60.3 deg2, in stripe True) L_perp=307.6 L_par=126.1 (HERA slice 126.1) V_ov=1.19e+07 Mpc^3 (sim box 9.94e+06)
+
+=== z = 8.0 ===
+  [optimistic ] Nant=331 Tsys=408K FWHM=8.22deg kperp[0.0051,0.101] wedge: kpar >= 0.286 kperp + 0.0000  uv-symmetric=True
+     modes: all=[   271   1519   8709  49782 282903] kperp-ok=[126 156 288 576 864] +wedge=[112 156 288 576 864] usable=[112 156 288 576 864]
+  [moderate   ] Nant=331 Tsys=408K FWHM=8.22deg kperp[0.0051,0.101] wedge: kpar >= 3.458 kperp + 0.0677  uv-symmetric=True
+     modes: all=[   271   1519   8709  49782 282903] kperp-ok=[126 156 288 576 864] +wedge=[  4  20 200 576 864] usable=[  4  20 200 576 864]
+  [pessimistic] Nant=331 Tsys=408K FWHM=8.22deg kperp[0.0051,0.101] wedge: kpar >= 3.458 kperp + 0.0677  uv-symmetric=True
+     modes: all=[   271   1519   8709  49782 282903] kperp-ok=[126 156 288 576 864] +wedge=[  4  20 200 576 864] usable=[  4  20 200 576 864]
+  EoR-Spec: nu=211.2 GHz NEI=13000 beam=60.4" dnu=2.112 GHz P_N=2.64e+09 Jy^2/sr^2 Mpc^3 flags=['nu=211.2 GHz below 220 GHz table row: NEI held at 220 GHz value, beam scaled 1/nu']
+  window: sigma_perp=1.136 Mpc, dr_par=26.41 Mpc (lorentzian)
+  overlap: chi=9131.1 A_ov=4.00 deg2 (HERA beam 76.4 deg2, in stripe True) L_perp=318.7 L_par=81.2 (HERA slice 133.9) V_ov=8.25e+06 Mpc^3 (sim box 9.94e+06)
+  ablation spec=gaussian   beam=True : sigma_noise(moderate) = [2.349e+03 1.245e+04 1.326e+06 5.483e+12 5.397e+33]
+  ablation spec=none       beam=True : sigma_noise(moderate) = [  523.188   672.013  1630.272  5750.044 26838.513]
+  ablation spec=none       beam=False: sigma_noise(moderate) = [  523.075   671.707  1627.625  5740.197 26791.964]
+  Pober-replication z=9.5 HERA-547 optimistic : 129.0 sigma (thermal-only 970.5)
+  Pober-replication z=9.5 HERA-547 moderate   : 38.7 sigma (thermal-only 114.0)
+  Pober-replication z=9.5 HERA-547 pessimistic: 32.8 sigma (thermal-only 89.3)

@@ -1,0 +1,196 @@
+quantity,fg_model,k_bin,k_Mpc,z7p2,z7p0,ratio_70_over_72,unit
+sigma_noise (noise-only cross error),optimistic,0,0.136035,200.616,194.464,0.969331,mK Jy/sr
+N_modes usable,optimistic,0,0.136035,272,272,1,
+N_modes overlap (all),optimistic,0,0.136035,406,402,0.990148,
+N21_eff per mode,optimistic,0,0.136035,10.569,8.89657,0.841764,mK^2
+NCII_eff per mode,optimistic,0,0.136035,2.13091e+06,2.43489e+06,1.14265,(Jy/sr)^2
+HERA-alone thermal sigma_21 (1080 h),optimistic,0,0.136035,0.0296291,0.0257268,0.868295,mK^2
+"sigma_tot Case 0 (EOS2021 placeholder P21, f=1)",optimistic,0,0.136035,321.229,330.186,1.02788,mK Jy/sr
+"sigma_tot Case 1 (EOS2021 placeholder P21, f=1)",optimistic,0,0.136035,322.075,330.979,1.02765,mK Jy/sr
+"sigma_tot Case 2 (EOS2021 placeholder P21, f=1)",optimistic,0,0.136035,320.752,329.737,1.02801,mK Jy/sr
+"sigma_tot Case 3 (EOS2021 placeholder P21, f=1)",optimistic,0,0.136035,321.429,330.356,1.02777,mK Jy/sr
+"sigma_tot Case 4 (EOS2021 placeholder P21, f=1)",optimistic,0,0.136035,321.117,330.071,1.02788,mK Jy/sr
+sigma_noise (noise-only cross error),optimistic,1,0.244056,4274.46,4247.34,0.993654,mK Jy/sr
+N_modes usable,optimistic,1,0.244056,384,364,0.947917,
+N_modes overlap (all),optimistic,1,0.244056,2261,2205,0.975232,
+N21_eff per mode,optimistic,1,0.244056,71.0796,61.3893,0.863669,mK^2
+NCII_eff per mode,optimistic,1,0.244056,1.84608e+08,2.15424e+08,1.16692,(Jy/sr)^2
+HERA-alone thermal sigma_21 (1080 h),optimistic,1,0.244056,0.184904,0.160846,0.869892,mK^2
+"sigma_tot Case 0 (EOS2021 placeholder P21, f=1)",optimistic,1,0.244056,5006.05,5060.07,1.01079,mK Jy/sr
+"sigma_tot Case 1 (EOS2021 placeholder P21, f=1)",optimistic,1,0.244056,5006.01,5060.02,1.01079,mK Jy/sr
+"sigma_tot Case 2 (EOS2021 placeholder P21, f=1)",optimistic,1,0.244056,5005.89,5059.91,1.01079,mK Jy/sr
+"sigma_tot Case 3 (EOS2021 placeholder P21, f=1)",optimistic,1,0.244056,5006.29,5060.25,1.01078,mK Jy/sr
+"sigma_tot Case 4 (EOS2021 placeholder P21, f=1)",optimistic,1,0.244056,5006.14,5060.12,1.01078,mK Jy/sr
+sigma_noise (noise-only cross error),optimistic,2,0.437095,125408,94667.8,0.754877,mK Jy/sr
+N_modes usable,optimistic,2,0.437095,660,680,1.0303,
+N_modes overlap (all),optimistic,2,0.437095,13000,12688,0.976,
+N21_eff per mode,optimistic,2,0.437095,381.305,262.209,0.687662,mK^2
+NCII_eff per mode,optimistic,2,0.437095,7.53672e+10,9.13267e+10,1.21176,(Jy/sr)^2
+HERA-alone thermal sigma_21 (1080 h),optimistic,2,0.437095,0.709942,0.474607,0.668515,mK^2
+"sigma_tot Case 0 (EOS2021 placeholder P21, f=1)",optimistic,2,0.437095,131766,103696,0.786976,mK Jy/sr
+"sigma_tot Case 1 (EOS2021 placeholder P21, f=1)",optimistic,2,0.437095,131766,103696,0.786976,mK Jy/sr
+"sigma_tot Case 2 (EOS2021 placeholder P21, f=1)",optimistic,2,0.437095,131766,103696,0.786976,mK Jy/sr
+"sigma_tot Case 3 (EOS2021 placeholder P21, f=1)",optimistic,2,0.437095,131766,103696,0.786976,mK Jy/sr
+"sigma_tot Case 4 (EOS2021 placeholder P21, f=1)",optimistic,2,0.437095,131766,103696,0.786976,mK Jy/sr
+sigma_noise (noise-only cross error),optimistic,3,0.781264,1.5251e+07,1.78521e+07,1.17056,mK Jy/sr
+N_modes usable,optimistic,3,0.781264,1224,1184,0.96732,
+N_modes overlap (all),optimistic,3,0.781264,73981,71905,0.971939,
+N21_eff per mode,optimistic,3,0.781264,2003,1637.57,0.81756,mK^2
+NCII_eff per mode,optimistic,3,0.781264,5.83027e+14,9.1492e+14,1.56926,(Jy/sr)^2
+HERA-alone thermal sigma_21 (1080 h),optimistic,3,0.781264,2.66986,2.3184,0.86836,mK^2
+"sigma_tot Case 0 (EOS2021 placeholder P21, f=1)",optimistic,3,0.781264,1.5493e+07,1.81414e+07,1.17094,mK Jy/sr
+"sigma_tot Case 1 (EOS2021 placeholder P21, f=1)",optimistic,3,0.781264,1.5493e+07,1.81414e+07,1.17094,mK Jy/sr
+"sigma_tot Case 2 (EOS2021 placeholder P21, f=1)",optimistic,3,0.781264,1.5493e+07,1.81414e+07,1.17094,mK Jy/sr
+"sigma_tot Case 3 (EOS2021 placeholder P21, f=1)",optimistic,3,0.781264,1.5493e+07,1.81414e+07,1.17094,mK Jy/sr
+"sigma_tot Case 4 (EOS2021 placeholder P21, f=1)",optimistic,3,0.781264,1.5493e+07,1.81414e+07,1.17094,mK Jy/sr
+sigma_noise (noise-only cross error),optimistic,4,1.39591,4.03468e+10,5.49539e+10,1.36204,mK Jy/sr
+N_modes usable,optimistic,4,1.39591,2040,2080,1.01961,
+N_modes overlap (all),optimistic,4,1.39591,421371,409601,0.972067,
+N21_eff per mode,optimistic,4,1.39591,11889.7,10240.5,0.861287,mK^2
+NCII_eff per mode,optimistic,4,1.39591,1.1427e+21,1.24419e+21,1.08882,(Jy/sr)^2
+HERA-alone thermal sigma_21 (1080 h),optimistic,4,1.39591,12.5145,10.8649,0.868183,mK^2
+"sigma_tot Case 0 (EOS2021 placeholder P21, f=1)",optimistic,4,1.39591,4.04821e+10,5.51374e+10,1.36202,mK Jy/sr
+"sigma_tot Case 1 (EOS2021 placeholder P21, f=1)",optimistic,4,1.39591,4.04821e+10,5.51374e+10,1.36202,mK Jy/sr
+"sigma_tot Case 2 (EOS2021 placeholder P21, f=1)",optimistic,4,1.39591,4.04821e+10,5.51374e+10,1.36202,mK Jy/sr
+"sigma_tot Case 3 (EOS2021 placeholder P21, f=1)",optimistic,4,1.39591,4.04821e+10,5.51374e+10,1.36202,mK Jy/sr
+"sigma_tot Case 4 (EOS2021 placeholder P21, f=1)",optimistic,4,1.39591,4.04821e+10,5.51374e+10,1.36202,mK Jy/sr
+L_perp overlap,optimistic,,,309.956,307.557,0.992263,Mpc
+L_par overlap,optimistic,,,127.721,126.138,0.987604,Mpc
+V_overlap,optimistic,,,1.22705e+07,1.19315e+07,0.972381,Mpc^3
+sigma_noise (noise-only cross error),moderate,0,0.136035,4025.92,4178.98,1.03802,mK Jy/sr
+N_modes usable,moderate,0,0.136035,4,4,1,
+N_modes overlap (all),moderate,0,0.136035,406,402,0.990148,
+N21_eff per mode,moderate,0,0.136035,4.31436,3.79161,0.878836,mK^2
+NCII_eff per mode,moderate,0,0.136035,3.00542e+07,3.68474e+07,1.22603,(Jy/sr)^2
+HERA-alone thermal sigma_21 (1080 h),moderate,0,0.136035,0.10185,0.0884286,0.86822,mK^2
+"sigma_tot Case 0 (EOS2021 placeholder P21, f=1)",moderate,0,0.136035,6746.99,7502.83,1.11203,mK Jy/sr
+"sigma_tot Case 1 (EOS2021 placeholder P21, f=1)",moderate,0,0.136035,6747.59,7503.37,1.11201,mK Jy/sr
+"sigma_tot Case 2 (EOS2021 placeholder P21, f=1)",moderate,0,0.136035,6746.65,7502.52,1.11204,mK Jy/sr
+"sigma_tot Case 3 (EOS2021 placeholder P21, f=1)",moderate,0,0.136035,6747.03,7502.87,1.11203,mK Jy/sr
+"sigma_tot Case 4 (EOS2021 placeholder P21, f=1)",moderate,0,0.136035,6746.85,7502.71,1.11203,mK Jy/sr
+sigma_noise (noise-only cross error),moderate,1,0.244056,12406.2,11707.2,0.943664,mK Jy/sr
+N_modes usable,moderate,1,0.244056,48,32,0.666667,
+N_modes overlap (all),moderate,1,0.244056,2261,2205,0.975232,
+N21_eff per mode,moderate,1,0.244056,23.5002,15.3906,0.654913,mK^2
+NCII_eff per mode,moderate,1,0.244056,1.20794e+09,7.8179e+08,0.64721,(Jy/sr)^2
+HERA-alone thermal sigma_21 (1080 h),moderate,1,0.244056,0.230791,0.205612,0.890901,mK^2
+"sigma_tot Case 0 (EOS2021 placeholder P21, f=1)",moderate,1,0.244056,17572.9,16802.1,0.956132,mK Jy/sr
+"sigma_tot Case 1 (EOS2021 placeholder P21, f=1)",moderate,1,0.244056,17572.8,16802,0.956133,mK Jy/sr
+"sigma_tot Case 2 (EOS2021 placeholder P21, f=1)",moderate,1,0.244056,17572.7,16801.9,0.956135,mK Jy/sr
+"sigma_tot Case 3 (EOS2021 placeholder P21, f=1)",moderate,1,0.244056,17573,16802.1,0.956132,mK Jy/sr
+"sigma_tot Case 4 (EOS2021 placeholder P21, f=1)",moderate,1,0.244056,17572.9,16802,0.956133,mK Jy/sr
+sigma_noise (noise-only cross error),moderate,2,0.437095,160185,106528,0.665031,mK Jy/sr
+N_modes usable,moderate,2,0.437095,392,428,1.09184,
+N_modes overlap (all),moderate,2,0.437095,13000,12688,0.976,
+N21_eff per mode,moderate,2,0.437095,262.461,187.271,0.713522,mK^2
+NCII_eff per mode,moderate,2,0.437095,2.02206e+11,1.74617e+11,0.863563,(Jy/sr)^2
+HERA-alone thermal sigma_21 (1080 h),moderate,2,0.437095,0.729004,0.481954,0.661113,mK^2
+"sigma_tot Case 0 (EOS2021 placeholder P21, f=1)",moderate,2,0.437095,171019,118813,0.694735,mK Jy/sr
+"sigma_tot Case 1 (EOS2021 placeholder P21, f=1)",moderate,2,0.437095,171019,118813,0.694735,mK Jy/sr
+"sigma_tot Case 2 (EOS2021 placeholder P21, f=1)",moderate,2,0.437095,171019,118813,0.694735,mK Jy/sr
+"sigma_tot Case 3 (EOS2021 placeholder P21, f=1)",moderate,2,0.437095,171019,118813,0.694735,mK Jy/sr
+"sigma_tot Case 4 (EOS2021 placeholder P21, f=1)",moderate,2,0.437095,171019,118813,0.694735,mK Jy/sr
+sigma_noise (noise-only cross error),moderate,3,0.781264,1.5251e+07,1.78521e+07,1.17056,mK Jy/sr
+N_modes usable,moderate,3,0.781264,1224,1184,0.96732,
+N_modes overlap (all),moderate,3,0.781264,73981,71905,0.971939,
+N21_eff per mode,moderate,3,0.781264,2003,1637.57,0.81756,mK^2
+NCII_eff per mode,moderate,3,0.781264,5.83027e+14,9.1492e+14,1.56926,(Jy/sr)^2
+HERA-alone thermal sigma_21 (1080 h),moderate,3,0.781264,2.66986,2.3184,0.86836,mK^2
+"sigma_tot Case 0 (EOS2021 placeholder P21, f=1)",moderate,3,0.781264,1.5493e+07,1.81414e+07,1.17094,mK Jy/sr
+"sigma_tot Case 1 (EOS2021 placeholder P21, f=1)",moderate,3,0.781264,1.5493e+07,1.81414e+07,1.17094,mK Jy/sr
+"sigma_tot Case 2 (EOS2021 placeholder P21, f=1)",moderate,3,0.781264,1.5493e+07,1.81414e+07,1.17094,mK Jy/sr
+"sigma_tot Case 3 (EOS2021 placeholder P21, f=1)",moderate,3,0.781264,1.5493e+07,1.81414e+07,1.17094,mK Jy/sr
+"sigma_tot Case 4 (EOS2021 placeholder P21, f=1)",moderate,3,0.781264,1.5493e+07,1.81414e+07,1.17094,mK Jy/sr
+sigma_noise (noise-only cross error),moderate,4,1.39591,4.03468e+10,5.49539e+10,1.36204,mK Jy/sr
+N_modes usable,moderate,4,1.39591,2040,2080,1.01961,
+N_modes overlap (all),moderate,4,1.39591,421371,409601,0.972067,
+N21_eff per mode,moderate,4,1.39591,11889.7,10240.5,0.861287,mK^2
+NCII_eff per mode,moderate,4,1.39591,1.1427e+21,1.24419e+21,1.08882,(Jy/sr)^2
+HERA-alone thermal sigma_21 (1080 h),moderate,4,1.39591,12.5145,10.8649,0.868183,mK^2
+"sigma_tot Case 0 (EOS2021 placeholder P21, f=1)",moderate,4,1.39591,4.04821e+10,5.51374e+10,1.36202,mK Jy/sr
+"sigma_tot Case 1 (EOS2021 placeholder P21, f=1)",moderate,4,1.39591,4.04821e+10,5.51374e+10,1.36202,mK Jy/sr
+"sigma_tot Case 2 (EOS2021 placeholder P21, f=1)",moderate,4,1.39591,4.04821e+10,5.51374e+10,1.36202,mK Jy/sr
+"sigma_tot Case 3 (EOS2021 placeholder P21, f=1)",moderate,4,1.39591,4.04821e+10,5.51374e+10,1.36202,mK Jy/sr
+"sigma_tot Case 4 (EOS2021 placeholder P21, f=1)",moderate,4,1.39591,4.04821e+10,5.51374e+10,1.36202,mK Jy/sr
+L_perp overlap,moderate,,,309.956,307.557,0.992263,Mpc
+L_par overlap,moderate,,,127.721,126.138,0.987604,Mpc
+V_overlap,moderate,,,1.22705e+07,1.19315e+07,0.972381,Mpc^3
+sigma_noise (noise-only cross error),pessimistic,0,0.136035,4638.01,4810.48,1.03719,mK Jy/sr
+N_modes usable,pessimistic,0,0.136035,4,4,1,
+N_modes overlap (all),pessimistic,0,0.136035,406,402,0.990148,
+N21_eff per mode,pessimistic,0,0.136035,5.72596,5.02413,0.87743,mK^2
+NCII_eff per mode,pessimistic,0,0.136035,3.00542e+07,3.68474e+07,1.22603,(Jy/sr)^2
+HERA-alone thermal sigma_21 (1080 h),pessimistic,0,0.136035,0.131188,0.113901,0.868232,mK^2
+"sigma_tot Case 0 (EOS2021 placeholder P21, f=1)",pessimistic,0,0.136035,7129.18,7872.08,1.1042,mK Jy/sr
+"sigma_tot Case 1 (EOS2021 placeholder P21, f=1)",pessimistic,0,0.136035,7129.76,7872.6,1.10419,mK Jy/sr
+"sigma_tot Case 2 (EOS2021 placeholder P21, f=1)",pessimistic,0,0.136035,7128.86,7871.78,1.10421,mK Jy/sr
+"sigma_tot Case 3 (EOS2021 placeholder P21, f=1)",pessimistic,0,0.136035,7129.27,7872.15,1.1042,mK Jy/sr
+"sigma_tot Case 4 (EOS2021 placeholder P21, f=1)",pessimistic,0,0.136035,7129.08,7871.98,1.10421,mK Jy/sr
+sigma_noise (noise-only cross error),pessimistic,1,0.244056,14281.3,13434.4,0.940702,mK Jy/sr
+N_modes usable,pessimistic,1,0.244056,48,32,0.666667,
+N_modes overlap (all),pessimistic,1,0.244056,2261,2205,0.975232,
+N21_eff per mode,pessimistic,1,0.244056,30.9486,20.2209,0.65337,mK^2
+NCII_eff per mode,pessimistic,1,0.244056,1.20794e+09,7.8179e+08,0.64721,(Jy/sr)^2
+HERA-alone thermal sigma_21 (1080 h),pessimistic,1,0.244056,0.305176,0.270776,0.887277,mK^2
+"sigma_tot Case 0 (EOS2021 placeholder P21, f=1)",pessimistic,1,0.244056,18959.9,18059.3,0.952499,mK Jy/sr
+"sigma_tot Case 1 (EOS2021 placeholder P21, f=1)",pessimistic,1,0.244056,18959.8,18059.2,0.9525,mK Jy/sr
+"sigma_tot Case 2 (EOS2021 placeholder P21, f=1)",pessimistic,1,0.244056,18959.7,18059.1,0.952501,mK Jy/sr
+"sigma_tot Case 3 (EOS2021 placeholder P21, f=1)",pessimistic,1,0.244056,18960,18059.3,0.952499,mK Jy/sr
+"sigma_tot Case 4 (EOS2021 placeholder P21, f=1)",pessimistic,1,0.244056,18959.9,18059.3,0.9525,mK Jy/sr
+sigma_noise (noise-only cross error),pessimistic,2,0.437095,186574,122828,0.658333,mK Jy/sr
+N_modes usable,pessimistic,2,0.437095,392,428,1.09184,
+N_modes overlap (all),pessimistic,2,0.437095,13000,12688,0.976,
+N21_eff per mode,pessimistic,2,0.437095,352.838,250.317,0.709439,mK^2
+NCII_eff per mode,pessimistic,2,0.437095,2.02206e+11,1.74617e+11,0.863563,(Jy/sr)^2
+HERA-alone thermal sigma_21 (1080 h),pessimistic,2,0.437095,0.972453,0.63887,0.656968,mK^2
+"sigma_tot Case 0 (EOS2021 placeholder P21, f=1)",pessimistic,2,0.437095,196014,133774,0.682471,mK Jy/sr
+"sigma_tot Case 1 (EOS2021 placeholder P21, f=1)",pessimistic,2,0.437095,196014,133774,0.682471,mK Jy/sr
+"sigma_tot Case 2 (EOS2021 placeholder P21, f=1)",pessimistic,2,0.437095,196014,133774,0.682471,mK Jy/sr
+"sigma_tot Case 3 (EOS2021 placeholder P21, f=1)",pessimistic,2,0.437095,196014,133774,0.682471,mK Jy/sr
+"sigma_tot Case 4 (EOS2021 placeholder P21, f=1)",pessimistic,2,0.437095,196014,133774,0.682471,mK Jy/sr
+sigma_noise (noise-only cross error),pessimistic,3,0.781264,1.76867e+07,2.06947e+07,1.17007,mK Jy/sr
+N_modes usable,pessimistic,3,0.781264,1224,1184,0.96732,
+N_modes overlap (all),pessimistic,3,0.781264,73981,71905,0.971939,
+N21_eff per mode,pessimistic,3,0.781264,2695.47,2201.77,0.816842,mK^2
+NCII_eff per mode,pessimistic,3,0.781264,5.83027e+14,9.1492e+14,1.56926,(Jy/sr)^2
+HERA-alone thermal sigma_21 (1080 h),pessimistic,3,0.781264,3.54882,3.07989,0.867863,mK^2
+"sigma_tot Case 0 (EOS2021 placeholder P21, f=1)",pessimistic,3,0.781264,1.79018e+07,2.09514e+07,1.17035,mK Jy/sr
+"sigma_tot Case 1 (EOS2021 placeholder P21, f=1)",pessimistic,3,0.781264,1.79018e+07,2.09514e+07,1.17035,mK Jy/sr
+"sigma_tot Case 2 (EOS2021 placeholder P21, f=1)",pessimistic,3,0.781264,1.79018e+07,2.09514e+07,1.17035,mK Jy/sr
+"sigma_tot Case 3 (EOS2021 placeholder P21, f=1)",pessimistic,3,0.781264,1.79018e+07,2.09514e+07,1.17035,mK Jy/sr
+"sigma_tot Case 4 (EOS2021 placeholder P21, f=1)",pessimistic,3,0.781264,1.79018e+07,2.09514e+07,1.17035,mK Jy/sr
+sigma_noise (noise-only cross error),pessimistic,4,1.39591,4.68034e+10,6.37325e+10,1.36171,mK Jy/sr
+N_modes usable,pessimistic,4,1.39591,2040,2080,1.01961,
+N_modes overlap (all),pessimistic,4,1.39591,421371,409601,0.972067,
+N21_eff per mode,pessimistic,4,1.39591,16003.5,13771.5,0.860532,mK^2
+NCII_eff per mode,pessimistic,4,1.39591,1.1427e+21,1.24419e+21,1.08882,(Jy/sr)^2
+HERA-alone thermal sigma_21 (1080 h),pessimistic,4,1.39591,16.6372,14.436,0.867692,mK^2
+"sigma_tot Case 0 (EOS2021 placeholder P21, f=1)",pessimistic,4,1.39591,4.69233e+10,6.38949e+10,1.36169,mK Jy/sr
+"sigma_tot Case 1 (EOS2021 placeholder P21, f=1)",pessimistic,4,1.39591,4.69233e+10,6.38949e+10,1.36169,mK Jy/sr
+"sigma_tot Case 2 (EOS2021 placeholder P21, f=1)",pessimistic,4,1.39591,4.69233e+10,6.38949e+10,1.36169,mK Jy/sr
+"sigma_tot Case 3 (EOS2021 placeholder P21, f=1)",pessimistic,4,1.39591,4.69233e+10,6.38949e+10,1.36169,mK Jy/sr
+"sigma_tot Case 4 (EOS2021 placeholder P21, f=1)",pessimistic,4,1.39591,4.69233e+10,6.38949e+10,1.36169,mK Jy/sr
+L_perp overlap,pessimistic,,,309.956,307.557,0.992263,Mpc
+L_par overlap,pessimistic,,,127.721,126.138,0.987604,Mpc
+V_overlap,pessimistic,,,1.22705e+07,1.19315e+07,0.972381,Mpc^3
+Delta2_21 EOS2021 placeholder,-,0,0.136035,7.80099,8.42856,1.08045,mK^2
+Delta2_21 EOS2021 placeholder,-,1,0.244056,11.4229,11.276,0.987143,mK^2
+Delta2_21 EOS2021 placeholder,-,2,0.437095,11.9517,11.188,0.936104,mK^2
+Delta2_21 EOS2021 placeholder,-,3,0.781264,11.9272,10.8425,0.90906,mK^2
+Delta2_21 EOS2021 placeholder,-,4,1.39591,14.8372,13.2084,0.890224,mK^2
+EoR-Spec white P_N,-,,,3.02927e+09,3.2314e+09,1.06673,Jy^2 sr^-2 Mpc^3
+[CII] observed frequency,-,,,231.773,237.567,1.025,GHz
+EoR-Spec NEI,-,,,13981.1,14463.9,1.03454,Jy sr^-1 s^1/2
+EoR-Spec beam FWHM,-,,,56.0379,55.0721,0.982767,arcsec
+EoR-Spec resolution element,-,,,2.31773,2.37567,1.025,GHz
+HERA frequency,moderate,,,173.22,177.551,1.025,MHz
+HERA Tsys,moderate,,,343.006,328.177,0.956766,K
+HERA beam FWHM,moderate,,,7.49026,7.30757,0.97561,deg
+wedge slope (horizon),moderate,,,3.21108,3.14753,0.980209,
+k_perp min,moderate,,,0.00572392,0.00591277,1.03299,1/Mpc
+k_perp max,moderate,,,0.114478,0.118255,1.03299,1/Mpc
+k_par max,moderate,,,1.96792,1.99261,1.01255,1/Mpc
+buffer,moderate,,,0.06766,0.06766,1,1/Mpc
+"wedge slope (optimistic, beam)",optimistic,,,0.241915,0.231354,0.956345,
+EoR-Spec beam sigma_perp,-,,,1.02445,0.999006,0.975163,Mpc
+EoR-Spec resolution element dr_par,-,,,27.653,27.993,1.0123,Mpc

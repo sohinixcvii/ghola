@@ -1,0 +1,24 @@
+# Environment of the emulator code (emulator_v2/), as used for the paper.
+# Versions are those of the `cii_emu` env on 2026-12-17.
+# The trained model was made with tensorflow-macos 2.13.0 on Apple silicon; on
+# Linux or Intel macOS replace `tensorflow-macos` by `tensorflow==2.13.0`.
+# (This file was written from the installed versions; creating an env from it
+# has not been tested.)
+name: cii_emu
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pip
+  - pip:
+      - tensorflow-macos==2.13.0
+      - numpy==1.24.3
+      - scipy==1.15.3
+      - scikit-learn==1.7.2
+      - h5py==3.15.1
+      - emcee==3.1.6
+      - corner==2.2.3
+      - matplotlib==3.10.8
+      - joblib==1.5.3
+      # to run paper_plots.ipynb
+      - ipykernel

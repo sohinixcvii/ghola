@@ -1,0 +1,84 @@
+% Ready-to-paste subsection. Numbers from noise_forecast/v2/forecast_v2_*.csv (forecast_v2.py).
+% Needs: table_v2.tex, fig_v2_sigma_sn.pdf, and the bib keys in ../tier1_refs.bib.
+\subsection{Indicative instrumental noise}
+\label{sec:noise}
+
+The posteriors in Sect.~\ref{sec:mcmc:setup} use a flat 10 per cent error and include
+\emph{no} instrumental noise. Here we give a first, Gaussian estimate of the
+noise for a joint HERA and FYST/CCAT-prime EoR-Spec observation, to show which
+of the five $k$-bins could in principle be measured. Inference that includes
+this noise is left to future work.
+
+\paragraph{Assumptions.}
+(i) Redshift $z=7.0$, the redshift of the simulation snapshot.
+(ii) HERA: 331 close-packed 14\,m dishes, $T_{\rm sys}=100\,{\rm K}+60\,{\rm K}(\lambda/1\,{\rm m})^{2.55}=328$\,K,
+an 8\,MHz band at 177.6\,MHz, 6\,h per night, and 300, 1080 or 2000\,h in total. Noise is computed with
+\textsc{21cmSense} \citep{pober2014,murray2024sense}, with the optimistic, moderate and pessimistic
+foreground wedges of \citet{pober2014}.
+(iii) EoR-Spec: one 4\,deg$^2$ field (E-CDFS, which lies inside the HERA drift stripe), 2000\,h,
+spectral resolution $R=100$, survey time shared over 42 spectral elements, and the array noise-equivalent
+intensity of \citet{ccatprime2021} interpolated to 237.6\,GHz. A Lorentzian spectral response and a Gaussian
+beam (55\,arcsec FWHM) set the effective noise.
+(iv) The two surveys overlap in a volume of $1.2\times10^7\,{\rm Mpc}^3$, within which we count independent
+Fourier modes in the simulation's $k$-bins.
+(v) Gaussian per-mode variance $[(\Delta^2_\times)^2+(\Delta^2_{21}+N_{21})(\Delta^2_{\rm CII}+N_{\rm CII})]/2$,
+inverse-variance summed over the modes of each bin. Bins are treated as independent, and the cumulative
+S/N is the quadrature sum over bins.
+(vi) $\Delta^2_\times$ is the simulated cross-power of each test case, and $\Delta^2_{\rm CII}$ is the emulator
+prediction. $\Delta^2_{21}$ is inferred from the stored cross-power and correlation coefficient of the same
+simulation. It is uncertain by a factor of about 1.5, because the \CII{} maps used for the cross-spectra are
+not the ones behind the auto-spectrum emulator.
+(vii) Case~3 is excluded from the conclusions: its stored training spectrum does not match the cross-power
+file of the same simulation.
+
+\paragraph{\CII{} amplitude.}
+The \CII{} intensity in our simulations lies below published models. The stored auto-power is about
+12 times lower than the m1 model of \citet{silva2015} and about 40 times lower than \citet{murmu2021}.
+This difference comes from the star-formation-rate prescription adopted when painting \CII{} onto halos,
+together with the redshift of the reference fits; it is not a normalisation error. We therefore scale the
+\CII{} intensity by a factor $f$, so that $\Delta^2_{\rm CII}\to f^2\Delta^2_{\rm CII}$ and
+$\Delta^2_\times\to f\Delta^2_\times$, and quote results for three values:
+$f=1$ (simulation), $f=\sqrt{12}$ (the level of Silva et al.) and $f=\sqrt{40}$ (the level of Murmu et al.).
+
+\paragraph{Results.}
+Figure~\ref{fig:noise_v2} and Table~\ref{tab:noise_v2} summarise the forecast.
+\begin{itemize}
+\item Only the lowest bin, $k=0.14\,{\rm Mpc}^{-1}$, is ever informative. Above $k\approx0.4\,{\rm Mpc}^{-1}$
+the EoR-Spec beam and spectral resolution suppress the \CII{} signal, and the error grows by many orders of
+magnitude.
+\item The cumulative S/N is set by the EoR-Spec noise. Increasing HERA time from 300 to 2000\,h raises it
+by only 13 to 96 per cent, depending on the case and the foreground model.
+\item With the optimistic foreground model and 1080\,h:
+\begin{itemize}
+\item at $f=1$, the cumulative S/N is 0.45, 0.51 and 0.19 for Cases 0, 1 and 2;
+\item at $f=\sqrt{12}$, it is 1.5, 1.7 and 0.6;
+\item at $f=\sqrt{40}$, it is 2.7, 3.0 and 1.1.
+\end{itemize}
+\item With the moderate or pessimistic foreground models, the cumulative S/N is below 0.2 in every case,
+even at $f=\sqrt{40}$, because the foreground wedge removes almost all modes in the lowest bins.
+\item Case~4 stays below 0.4 in every configuration.
+\item Using the upper end of the $\Delta^2_{21}$ band lowers every S/N by 3 to 22 per cent.
+\end{itemize}
+
+\paragraph{Caveats.}
+This is a Gaussian, single-field forecast. It neglects residual foregrounds, line interlopers, the
+light-cone effect and the mismatch between the HERA band and the simulation volume. The 21\,cm temperatures
+of the stored maps were normalised with a cosmology slightly different from that of the simulation, which
+raises $\Delta^2_{21}$ by about 16 per cent. The numbers here should therefore be read as indicating that,
+at the stored \CII{} amplitude, a first-generation HERA$\times$EoR-Spec measurement would not detect the
+signal, and that a marginal detection in the lowest $k$-bin requires both the optimistic foreground model
+and a \CII{} intensity near published predictions. The emulator posteriors in Sect.~\ref{sec:mcmc:setup} do not
+include this noise.
+
+\begin{figure}
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_v2_sigma_sn.pdf}
+\caption{(a) Noise-only error on $\Delta^2_\times$ at $z=7.0$ for HERA-331$\times$EoR-Spec. Black lines show
+the moderate foreground model for 300, 1080 and 2000\,h; the grey band spans the optimistic to pessimistic
+models at 1080\,h. Blue lines show the largest $|\Delta^2_\times|$ among the reliable cases for each \CII{}
+intensity scale $f$. (b) S/N per bin for the moderate model at 1080\,h. Colours mark the test cases and
+line styles mark $f$. Case~3 is unreliable (see text).}
+\label{fig:noise_v2}
+\end{figure}
+
+\input{table_v2}

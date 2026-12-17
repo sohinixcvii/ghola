@@ -83,3 +83,15 @@ tuner_res_silva
 tuner_res_silva_HB
 pk6589burnin.out
 pk6589burninprob.out
+
+# Superseded code, results and docs (kept locally, not part of the release)
+emulator_v2/archive/
+
+# Not public: simulation data (available on request), the [CII] amplitude
+# diagnosis, local tool settings and the internal revision log
+data/*
+!data/README.md
+data_new/
+amplitude_check/
+.claude/
+SESSION_UPDATES.md
