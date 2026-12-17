@@ -1,4 +1,4 @@
-# Cross_Emu: a neural-network emulator for the [CII] × 21 cm cross-power spectrum
+# ghola: a neural-network emulator for the [CII] × 21 cm cross-power spectrum
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 ![Python 3.10](https://img.shields.io/badge/python-3.10-blue.svg)
