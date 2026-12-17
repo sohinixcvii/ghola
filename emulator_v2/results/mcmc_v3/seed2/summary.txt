@@ -1,0 +1,22 @@
+MCMC summary (5 cases; prior start; seeded; emulator covariance in likelihood)
+======================================================================
+
+all cases (N=5)
+  per-param in 68%: [0.6 0.8 0.8]  (all params: 0.733)
+  per-param in 95%: [1.  0.8 1. ]  (all params: 0.933)
+  joint (all 3) in 68%: 2/5   in 95%: 4/5
+
+unflagged cases (N=4)
+  per-param in 68%: [0.5  0.75 1.  ]  (all params: 0.750)
+  per-param in 95%: [1.   0.75 1.  ]  (all params: 0.917)
+  joint (all 3) in 68%: 2/4   in 95%: 3/4
+
+tau range 48-840 steps; ESS range 1379-13491; chain/tau_max range 57-513; cases with chain < 50 tau_max: []
+acceptance 0.46-0.53
+
+case   idx flag  steps tau_max ESSmin  truth -> median [68%]  in68 in95
+   0     0       10000      57   2953  5.54->4.71[3.47,5.59] 181->165[140,186] 8.04->7.76[7.22,8.48]  YYY YYY
+   1   360       60000      97  12311  4.63->3.29[1.9,4.36] 200->175[143,193] 17.3->15.9[12.5,17.6]  ..Y Y.Y
+   2   720       60000     840   1429  5.84->5.26[4.48,5.77] 20->18.5[14.8,21.8] 24.2->19.7[8.96,33.4]  .YY YYY
+   3  1080    *  60000      99  12063  0.984->0.743[0.325,1.1] 153->137[72.4,182] 12.7->27.7[13.7,36.3]  YY. YYY
+   4  1440       10000     122   1379  1.89->2.13[1.46,3.29] 20->21.5[15.6,27.7] 12.7->21.7[8.57,34.2]  YYY YYY
