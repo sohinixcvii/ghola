@@ -35,7 +35,7 @@ F_VALUES = {"1": 1.0, "sqrt12": np.sqrt(12.0), "sqrt40": np.sqrt(40.0)}
 F_LABEL = {"1": "f=1 (simulation)", "sqrt12": "f=sqrt(12) (Silva+15 m1 level)",
            "sqrt40": "f=sqrt(40) (Murmu+21 level)"}
 UNRELIABLE = {"Case 3": "training row does not match its stored cross-spectrum file "
-                        "(see Known data issues in emulator_v2/README.md)"}
+                        "(see Known data issues in README.md)"}
 P21_CSV = V2 / "inputs" / "p21_test_cases.csv"
 LOG: list[str] = []
 

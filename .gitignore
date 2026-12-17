@@ -38,7 +38,7 @@ MCMC_plots/
 # Keras Tuner HPO artifacts
 untitled_project/
 
-# Old/versioned model files (keep only canonical best in emulator_v2/)
+# Old/versioned model files (only cross_model_v2_best.h5 is kept)
 cross_bestmodel/
 cross_bestmodel_silva/
 cross_bestmodel_silva.h5
@@ -47,16 +47,10 @@ cross_model_silva*.h5
 cross_model_total_silva.h5
 cross_history*.npy
 
-# Root-level v2 working copies (canonical versions live in emulator_v2/)
-/arcsinh_scale.npy
+# Superseded v2 working files (final-epoch model, old scripts)
 /compute_paper_values.py
 /Cross_emu_v2.ipynb
 /cross_model_v2.h5
-/cross_model_v2_best.h5
-/history_v2.npy
-/param_scaler_mean.npy
-/param_scaler_std.npy
-/train_v2.py
 /validate_and_mcmc.py
 
 # Generated prediction outputs (root-level)
@@ -85,7 +79,7 @@ pk6589burnin.out
 pk6589burninprob.out
 
 # Superseded code, results and docs (kept locally, not part of the release)
-emulator_v2/archive/
+archive/
 
 # Not public: simulation data (available on request), the [CII] amplitude
 # diagnosis, local tool settings and the internal revision log

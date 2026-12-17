@@ -1,6 +1,6 @@
 """
 Draw every figure in the paper from saved results (nothing is retrained or
-re-sampled), into emulator_v2/figures/.
+re-sampled), into figures/.
 
     conda activate cii_emu
     python paper_figures.py                    # all figures
@@ -15,7 +15,7 @@ Inputs (see README.md for the script that makes each):
     results/validation/                        validation.py
     results/network_grid/summary.json          network_grid.py
     results/mcmc_v3/                           mcmc.py
-    ../noise_forecast/v2/forecast_v2_perbin.csv  ../noise_forecast/v2/forecast_v2.py
+    noise_forecast/v2/forecast_v2_perbin.csv   noise_forecast/v2/forecast_v2.py
 """
 
 import json
@@ -28,7 +28,7 @@ import numpy as np
 import plots as P
 from emulator import DATA_DIR, FIG_DIR, HERE, HISTORY_PATH, RES_DIR, load_model, make_split, predict
 
-NOISE_V2 = HERE.parent / "noise_forecast" / "v2"
+NOISE_V2 = HERE / "noise_forecast" / "v2"
 
 
 def _validation():
@@ -150,7 +150,7 @@ PAPER_TABLES = [RES_DIR / "mcmc_v3" / "table_mcmc_main.tex",
                 RES_DIR / "mcmc_v3" / "table_mcmc_all.tex"]
 
 
-# Figures that plot the test-set spectra themselves, so need ../data/ (not public;
+# Figures that plot the test-set spectra themselves, so need data/ (not public;
 # available on request). Every other figure is drawn from the saved results.
 NEEDS_DATA = {"pred_vs_true", "relative_error_cdf"}
 
@@ -162,13 +162,13 @@ def have_data():
 def make(names=None):
     """Draw the named figures (default: all) into figures/; return the paths written.
 
-    Without ../data/, the figures in NEEDS_DATA are skipped with a message.
+    Without data/, the figures in NEEDS_DATA are skipped with a message.
     """
     FIG_DIR.mkdir(exist_ok=True)
     done = []
     for name in names or BY_NAME:
         if name in NEEDS_DATA and not have_data():
-            print(f"  skipped {name}: needs the simulation data in ../data/ (available on request)")
+            print(f"  skipped {name}: needs the simulation data in data/ (available on request)")
             continue
         BY_NAME[name](FIG_DIR / f"{name}.pdf")
         done.append(FIG_DIR / f"{name}.pdf")

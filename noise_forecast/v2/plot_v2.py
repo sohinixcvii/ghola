@@ -4,7 +4,7 @@ plot_v2.py -- draws fig_v2_sigma_sn.pdf from forecast_v2_perbin.csv.
 Standalone (numpy + matplotlib only, no 21cmSense / pandas) so the paper-plots
 notebook can redraw it in the `cii_emu` env.  forecast_v2.py calls the same
 function after computing the CSV.  All text is set to
-emulator_v2/mnras_style.FONT_PT printed points at save time.
+mnras_style.FONT_PT (repository root) printed points at save time.
 """
 from __future__ import annotations
 
@@ -45,7 +45,7 @@ def make_figure(rows=None, out=V2 / "fig_v2_sigma_sn.pdf"):
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     import matplotlib.ticker
-    sys.path.insert(0, str(REPO / "emulator_v2"))
+    sys.path.insert(0, str(REPO))
     import mnras_style as ms
 
     rows = load_perbin() if rows is None else rows

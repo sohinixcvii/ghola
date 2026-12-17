@@ -26,7 +26,7 @@ The forecast is at the simulation redshift z = 7.0. Δ²_21 is taken per test ca
 | File | What it is |
 |---|---|
 | `v2/forecast_v2.py` | The forecast. It imports `../noise_tier1.py` for the instrument models. |
-| `v2/plot_v2.py` | Draws `fig_v2_sigma_sn.pdf` from the CSV. It needs only numpy and matplotlib, so `emulator_v2/paper_figures.py` can redraw the figure in `cii_emu`. |
+| `v2/plot_v2.py` | Draws `fig_v2_sigma_sn.pdf` from the CSV. It needs only numpy and matplotlib, so `paper_figures.py` can redraw the figure in `cii_emu`. |
 | `v2/forecast_v2_perbin.csv`, `v2/forecast_v2_cumulative.csv` | σ and S/N per bin, and the cumulative S/N. |
 | `v2/table_v2.tex` | The cumulative S/N table, used as `sections/table_noise.tex` in the paper. |
 | `v2/noise_section_v2.tex`, `v2/v2_refs.bib` | Draft text of the paper subsection and its references. |

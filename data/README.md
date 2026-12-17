@@ -2,7 +2,7 @@
 
 Simulation data for the [CII] × 21 cm cross-power spectrum emulator (paper Sect. 2).
 
-**The data files are not in the public repository**; they are available from the authors on reasonable request. Place them in this folder to retrain or re-validate the emulator. Using the trained emulator (`emulator_v2.emulator.Emulator`) and redrawing the paper figures from the saved results do not need them. `emulator_v2/emulator.py::load_data` reads these files and applies the unit conversions below.
+**The data files are not in the public repository**; they are available from the authors on reasonable request. Place them in this folder to retrain or re-validate the emulator. Using the trained emulator (`emulator.Emulator`) and redrawing the paper figures from the saved results do not need them. `emulator.py::load_data` reads these files and applies the unit conversions below.
 
 ## Files
 
@@ -16,7 +16,7 @@ Simulation data for the [CII] × 21 cm cross-power spectrum emulator (paper Sect
 
 ## Notes
 
-- **The split.** It is made in code, with a fixed seed, so no pre-split files are needed. There are 1441 test simulations (20%) and 5763 training simulations, and Keras holds out the last 865 training simulations for validation. See `emulator_v2/emulator.py::make_split`.
+- **The split.** It is made in code, with a fixed seed, so no pre-split files are needed. There are 1441 test simulations (20%) and 5763 training simulations, and Keras holds out the last 865 training simulations for validation. See `emulator.py::make_split`.
 - **The sign of Δ²_×.** It changes with scale and parameters; between 49% and 83% of the values in each bin are negative. The arcsinh output transform handles these sign changes.
 - **Zero spectra.** 378 spectra are exactly zero in all five bins. They come from fully ionised boxes (x_HI = 0) and are physical, not missing values.
 - **818 rows don't match their stored spectra.** These are the rows with raw M_h,min ∈ {10, 93.16, 134.74}, and they do not match the cross-spectrum files stored for the same simulation. The rows are kept unchanged because the published model was trained on them.

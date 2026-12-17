@@ -35,8 +35,8 @@ from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
 
 # ── Paths ────────────────────────────────────────────────────────────────────
-HERE = Path(__file__).resolve().parent          # emulator_v2/
-DATA_DIR = HERE.parent / "data"
+HERE = Path(__file__).resolve().parent          # repository root
+DATA_DIR = HERE / "data"
 MODEL_PATH = HERE / "cross_model_v2_best.h5"    # best-validation checkpoint
 SCALE_PATH = HERE / "arcsinh_scale.npy"         # per-bin arcsinh scale sigma_i
 PMEAN_PATH = HERE / "param_scaler_mean.npy"     # input standardisation

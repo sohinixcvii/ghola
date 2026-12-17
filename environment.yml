@@ -1,4 +1,4 @@
-# Environment of the emulator code (emulator_v2/), as used for the paper.
+# Environment of the emulator code, as used for the paper.
 # Versions are those of the `cii_emu` env on 2026-12-17.
 # The trained model was made with tensorflow-macos 2.13.0 on Apple silicon; on
 # Linux or Intel macOS replace `tensorflow-macos` by `tensorflow==2.13.0`.

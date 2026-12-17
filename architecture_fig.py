@@ -1,7 +1,7 @@
 """
 architecture_fig.py — paper Fig. 1 (figures/architecture.pdf).
 
-Adapted 2026-12-16 from EMU_project/Cross_Emu/emulator_v2/architecture_fig.py.
+Adapted 2026-12-16 from the previous version of this script.
 Changes from that version:
   * text inside every box is 3x larger (54 / 46.8 pt instead of 18 / 15.6 pt);
     boxes are sized from the measured text, so they grow with it.  The canvas

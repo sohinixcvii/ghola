@@ -533,7 +533,7 @@ def make_figures(fid, binsinfo, sim_counts, sig):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    sys.path.insert(0, str(REPO / "emulator_v2"))
+    sys.path.insert(0, str(REPO))
     try:
         import mnras_style as ms
         ms.use_mnras(); COL_W = ms.COL_W
